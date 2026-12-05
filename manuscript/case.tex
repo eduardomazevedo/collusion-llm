@@ -23,21 +23,23 @@ domestic regular flights, aggregated to airline-year totals from ANAC data \cite
 \end{minipage}
 \end{figure}
 
-The time period 2012-2016 was selected based on the LLM's output. Over the
-entire database spanning from 2002 to 2025, there are 25 LLM-flagged
-GOL transcripts (score of at least 75) and 20 of those occurred in 2012-2016 with
-only one over 2017-2021 and four during 2022-2023.\footnote{%
-LLM-flagged transcripts for GOL: 2012 (4 transcripts), 2013 (7), 2014 (4),
-2015 (2), 2016 (3), 2017 (0), 2018 (1), 2019 (0), 2020 (0), 2021 (0), 2022
-(3), 2023 (1).} The LLM-validated step screened 15 GOL transcripts (with a
-mean score of at least 75 based on at least 10 runs) and all but one of them
-occurred during 2012-2016.\footnote{%
-LLM-validated transcripts for GOL: 2012 (4 transcripts), 2013 (5), 2014 (1),
-2015 (2), 2016 (2), 2022 (1).} For LATAM, it had eight LLM-flagged
-transcripts with six of them over 2012-2016 (of which three are LLM-validated)
-and two in 2017 (of which one is LLM-validated). In sum, the LLM\ is
-identifying a large number of suspicious announcements during 2012-2016, none
-in the preceding years, and very few in the immediately ensuing years.
+The time period 2012--2016 was selected based on the LLM's output. Across the
+full analysis dataset, the LLM flagged \data{case_airlines_transcript_stats/gol/flagged/total_int}
+GOL transcripts and validated \data{case_airlines_transcript_stats/gol/validated/total_int}.
+Of these, \data{case_airlines_transcript_stats/gol/flagged/case_period_count_int} flagged and
+\data{case_airlines_transcript_stats/gol/validated/case_period_count_int} validated transcripts were
+from 2012--2016.\footnote{The counts use the Capital IQ company identifier for GOL and exclude
+its separately listed subsidiary, Smiles S.A. Annual counts for GOL:
+flagged, \data{case_airlines_transcript_stats/gol/flagged/by_year};
+validated, \data{case_airlines_transcript_stats/gol/validated/by_year}.}
+For LATAM, the LLM flagged \data{case_airlines_transcript_stats/latam/flagged/total_int}
+transcripts and validated \data{case_airlines_transcript_stats/latam/validated/total_int},
+including \data{case_airlines_transcript_stats/latam/flagged/case_period_count_int} flagged and
+\data{case_airlines_transcript_stats/latam/validated/case_period_count_int} validated transcripts
+from 2012--2016.\footnote{Annual counts for LATAM:
+flagged, \data{case_airlines_transcript_stats/latam/flagged/by_year};
+validated, \data{case_airlines_transcript_stats/latam/validated/by_year}.}
+For both airlines, most flagged transcripts occurred during 2012--2016.
 
 We limited our analysis to the 39 earnings calls for GOL\ and LATAM over
 2012-2016.\footnote{%
@@ -402,7 +404,8 @@ during the time period identified by the LLM. That human review delivered
 compelling evidence of communications facilitating an illegal agreement. %
 \footnote{%
 Inspection of earnings calls from 2022-2023 shows a resurgence of
-disconcerting content. There were four LLM-flagged GOL transcripts and three
+disconcerting content. There were \data{case_airlines_transcript_stats/gol/flagged/count_in_2022_2023_int}
+LLM-flagged GOL transcripts and three
 of them had relevant content. ``GOL have led the market towards
 rationality. The industry has demonstrated an even higher level of
 rationality in comparison to what we have seen so far.'' (2022/03/14, mean score 

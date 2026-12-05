@@ -178,6 +178,15 @@ rule case_airlines_capacities_dataset:
     shell:
         f"{PYTHON_CMD} src/post_query/analysis/case_airlines_capacities_dataset.py"
 
+rule case_airlines_transcript_stats:
+    """Generate case-study transcript counts and annual breakdowns."""
+    input:
+        "data/datasets/main_analysis_dataset.feather"
+    output:
+        "data/yaml/case_airlines_transcript_stats.yaml"
+    shell:
+        f"{PYTHON_CMD} src/post_query/analysis/case_airlines_transcript_stats.py"
+
 rule case_airlines_capacities_figure:
     """
     Build airline ASK case-study figures and description note.
@@ -609,6 +618,7 @@ rule populate_constants:
         "data/yaml/benchmarking.yaml",
         "data/yaml/audit.yaml",
         "data/yaml/audit_content_categories.yaml",
+        "data/yaml/case_airlines_transcript_stats.yaml",
         "data/yaml/false_negative_rate.yaml",
         "data/yaml/quoted_excerpt_labels.yaml",
         "data/yaml/projected_full_sample_llm_validation.yaml",
