@@ -354,12 +354,14 @@ rule correlates_segments:
     """
     input:
         "data/outputs/tables/detailed_industry_results.csv",
+        "data/datasets/main_analysis_dataset.feather",
         yaml="data/yaml/correlates_collusive_communication.yaml"
     output:
         # Combined LLM flag outputs for sectors and segments
         # Note: Figure uses custom format (10x9), not standard 1x1/16x9
         segment_table_llm="data/outputs/tables/segment_tag_rates_llm.csv",
-        segment_fig_llm="data/outputs/figures/segment_tag_rates_llm.png"
+        segment_fig_llm="data/outputs/figures/segment_tag_rates_llm.png",
+        sic_yaml="data/yaml/high_collusion_sic.yaml"
     shell:
         f"{PYTHON_CMD} src/post_query/analysis/correlates_segments.py"
 
@@ -592,6 +594,7 @@ rule populate_constants:
     input:
         "data/yaml/summary_stats.yaml",
         "data/yaml/correlates_collusive_communication.yaml",
+        "data/yaml/high_collusion_sic.yaml",
         "data/yaml/benchmarking.yaml",
         "data/yaml/audit.yaml",
         "data/yaml/false_negative_rate.yaml",

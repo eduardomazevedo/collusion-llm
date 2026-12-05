@@ -353,8 +353,6 @@ def analyze_segments(combined_df, unaggregated_sic_df, overall_llm_rate=None):
         lambda r: proportion_ci(int(r['num_hits']), int(r['n'])), axis=1, result_type='expand'
     )
     
-    # Keep only SIC codes with observed data for the unaggregated figure.
-    unaggregated_sic_df = unaggregated_sic_df[unaggregated_sic_df['n'] > 0].copy()
     if len(unaggregated_sic_df) > 0:
         unaggregated_sic_df[['ci_low', 'ci_high']] = unaggregated_sic_df.apply(
             lambda r: proportion_ci(int(r['num_hits']), int(r['n'])), axis=1, result_type='expand'
@@ -553,7 +551,7 @@ def analyze_segments(combined_df, unaggregated_sic_df, overall_llm_rate=None):
         'avg_rate': float(segments['tag_pct'].mean()) if n_segments > 0 else 0.0
     }
     
-    return sector_stats, segment_stats
+    return sector_stats, segment_stats, overall_avg
 
 #%%
 # Load detailed industry results
@@ -580,7 +578,8 @@ print(f"Found {len(segment_df)} high collusion segments")
 #%%
 print("\nExtracting unaggregated high-collusion SIC codes...")
 unaggregated_sic_df = get_high_collusion_sic_codes(detailed_df)
-print(f"Found {len(unaggregated_sic_df)} unaggregated high-collusion SIC code rows")
+unaggregated_sic_df = unaggregated_sic_df.loc[unaggregated_sic_df["n"].gt(0)].copy()
+print(f"Found {len(unaggregated_sic_df)} high-collusion SIC codes with observed data")
 
 #%%
 # Combine sectors and segments
@@ -605,7 +604,7 @@ else:
 #%%
 # Analyze combined data
 print("\nAnalyzing combined sectors and segments...")
-sector_stats, segment_stats = analyze_segments(
+sector_stats, segment_stats, plotted_average = analyze_segments(
     combined_df,
     unaggregated_sic_df,
     overall_llm_rate=overall_llm_rate
@@ -638,17 +637,28 @@ else:
 existing_stats['sector_valid_llm_tag_rate'] = float(sector_stats['avg_rate'])
 existing_stats['sector_valid_observations'] = int(sector_stats['n_total'])
 
-# Add overall LLM rate (from entire dataset, not just sectors/segments)
-if overall_llm_rate is not None:
-    existing_stats['overall_llm_tag_rate'] = float(overall_llm_rate)
-else:
-    # Fallback: use weighted average of sectors
-    if len(sector_df) > 0:
-        total_transcripts = sector_df['n_transcripts'].sum()
-        weighted_sum = (sector_df['pct_llm_flagged'] * sector_df['n_transcripts']).sum()
-        existing_stats['overall_llm_tag_rate'] = float(weighted_sum / total_transcripts if total_transcripts > 0 else 0)
-    else:
-        existing_stats['overall_llm_tag_rate'] = 0.0
+# Use the same industry rates and baseline as the figure.
+existing_stats["overall_llm_tag_rate"] = float(plotted_average)
+relative_rates = unaggregated_sic_df.set_index("sic3")["tag_pct"].div(
+    plotted_average if plotted_average > 0 else np.nan
+)
+sic_stats = {
+    "selected_count": len(HIGH_COLLUSION_SIC_CODES),
+    "plotted_count": len(unaggregated_sic_df),
+    "at_or_below_average_count": int(unaggregated_sic_df["tag_pct"].le(plotted_average).sum()),
+}
+for group, codes in {
+    "pulp_glass_paper": ["261", "321", "262"],
+    "concrete_cement": ["327", "324"],
+}.items():
+    rates = relative_rates.reindex(codes).dropna()
+    if not rates.empty:
+        sic_stats[f"{group}_min_ratio"] = float(rates.min())
+        sic_stats[f"{group}_max_ratio"] = float(rates.max())
+sic_yaml_path = yaml_dir / "high_collusion_sic.yaml"
+with sic_yaml_path.open("w", encoding="utf-8") as handle:
+    yaml.safe_dump(sic_stats, handle)
+print(f"Saved Figure 6 statistics to {sic_yaml_path}")
 
 # Add healthcare (minimum) and materials (maximum) sector rates
 existing_stats['sector_healthcare_rate'] = healthcare_rate
