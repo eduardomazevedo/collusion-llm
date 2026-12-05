@@ -190,9 +190,14 @@ benchmark_not_collusive_count = len(benchmark_not_collusive)
 benchmark_not_collusive_validated_count = int(benchmark_not_collusive['llm_validation_flag'].sum()) if len(benchmark_not_collusive) > 0 else 0
 benchmark_not_collusive_validated_pct = (benchmark_not_collusive_validated_count / len(benchmark_not_collusive) * 100) if len(benchmark_not_collusive) > 0 else 0
 
-# Odds ratio of validation probability for collusive vs non-collusive
+# Compare validation probabilities and odds for collusive vs non-collusive transcripts
 collusive_validation_prob = benchmark_collusive_validated_pct / 100
 not_collusive_validation_prob = benchmark_not_collusive_validated_pct / 100
+benchmark_validation_rate_ratio = (
+    collusive_validation_prob / not_collusive_validation_prob
+    if benchmark_collusive_count > 0 and not_collusive_validation_prob > 0
+    else None
+)
 benchmark_validation_odds_ratio = (
     (collusive_validation_prob / (1 - collusive_validation_prob)) / 
     (not_collusive_validation_prob / (1 - not_collusive_validation_prob))
@@ -294,6 +299,7 @@ summary_stats = {
         'benchmark_collusive_validated_pct': float(benchmark_collusive_validated_pct),
         'benchmark_not_collusive_validated_count': int(benchmark_not_collusive_validated_count),
         'benchmark_not_collusive_validated_pct': float(benchmark_not_collusive_validated_pct),
+        'benchmark_validation_rate_ratio': benchmark_validation_rate_ratio,
         'benchmark_validation_odds_ratio': int(benchmark_validation_odds_ratio) if benchmark_validation_odds_ratio is not None else None,
         'benchmark_collusive_flagged_count': int(benchmark_collusive_flagged_count),
         'benchmark_collusive_flagged_pct': float(benchmark_collusive_flagged_pct),
