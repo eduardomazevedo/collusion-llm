@@ -284,6 +284,9 @@ summary_stats = {
         'llm_validation_available': int(llm_validation_available),
         'llm_validation_tagged': int(llm_validation_tagged),
         'llm_validation_rate_pct': float(llm_validation_rate),
+        'llm_validation_filter_out_rate_pct': float(
+            100 - llm_validation_rate if llm_validation_available else 0
+        ),
         'llm_validation_rate_overall_sample_pct': float(llm_validation_rate_overall),
         'llm_flagged_score_mean': flagged_score_mean,
         'llm_flagged_score_median': flagged_score_median,

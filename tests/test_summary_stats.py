@@ -42,3 +42,7 @@ def test_benchmark_validation_rate_ratio(tmp_path):
     )
     expected_ratio = collusive_rate / noncollusive_rate
     assert stats["benchmark_validation_rate_ratio"] == pytest.approx(expected_ratio)
+    assert stats["llm_validation_filter_out_rate_pct"] == pytest.approx(
+        100 * (stats["llm_validation_available"] - stats["llm_validation_tagged"])
+        / stats["llm_validation_available"]
+    )

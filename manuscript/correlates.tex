@@ -93,10 +93,11 @@ Likewise, Figure~\ref{fig:year_tag_rates} suggests a mild decrease in collusive 
 \textbf{Summary }
 
 The output of the LLM is highly selective. An initial query with
-a threshold score of 75 weeds out more than 99\% of company transcripts. 
+a threshold score of 75 weeds out \data{summary_stats/tagging_performance/llm_filter_out_rate_pct_percentage2} of company transcripts.
 However, there is a randomness in the LLM's output which makes it critical to 
 run multiple queries. Doing so another ten times and using the mean score weeds
-out another 86\%. This leaves us with 0.12\% of the corpus. Critically, the
+out \data{summary_stats/tagging_performance/llm_validation_filter_out_rate_pct_percentage0} of the flagged transcripts.
+This leaves us with \data{summary_stats/tagging_performance/llm_validation_rate_overall_sample_pct_percentage2} of the corpus. Critically, the
 LLM validates a substantive number of the collusive messages from
 the benchmark sample and almost entirely excludes the noncollusive messages at validation,
 yielding a very low final false positive rate.

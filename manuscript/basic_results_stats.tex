@@ -21,7 +21,8 @@ average score of at least 75. The validation step leaves us with a sample of \da
 LLM-validated transcripts.\footnote{One concern with this two-step approach is that a transcript which would have had 
  a mean score of at least 75 based on 11 queries is weeded out if its initial score is below 75. Thus, if the sequence of queries had been different - so the initial 
  query was one of those with a score of at least 75 - then it would have ended up in the LLM-validated set. That bias could have been avoided by running the 
- LLM-validated exercise on all \data{summary_stats/dataset_overview/total_transcripts_int} transcripts rather than the 4,360 LLM-flagged transcripts. However, that would have
+ LLM-validated exercise on all \data{summary_stats/dataset_overview/total_transcripts_int} transcripts rather than the
+ \data{summary_stats/tagging_performance/llm_tagged_count_int} LLM-flagged transcripts. However, that would have
  required running more than 5,000,000 queries instead of less than 50,000 queries. To assess whether our two-step procedure is weeding out relevant transcripts, we ran an 
  additional 10 queries on a random sample of 500 transcripts whose initial LLM score was in [x,x+5) for x = 0,5, ..., 70 (for a total of another 75,000 queries). 
  As reported in Online Appendix~\ref{sec:si_false_omission_rate}, transcripts with a mean score of at least 75 are few when the initial score was in [70,75) (few compared to those whose
