@@ -191,10 +191,12 @@ stratum_yaml_keys = {
 yaml_data = {"strata": {}}
 for _, row in estimates_df.iloc[:-1].iterrows():
     yaml_data["strata"][stratum_yaml_keys[row["stratum"]]] = {
+        "audit_sample_size_int": int(row["audit_sample_size"]),
         "false_negative_rate_pct": float(row["false_negative_rate"] * 100),
         "implied_false_negatives_int": int(round(row["implied_false_negatives"])),
     }
 yaml_data["aggregate"] = {
+    "audit_sample_size_int": int(estimates_df.iloc[-1]["audit_sample_size"]),
     "false_negative_rate_pct": aggregate_rate * 100,
     "implied_false_negatives_int": int(round(population_total * aggregate_rate)),
     "population_size_int": population_total,
@@ -235,11 +237,11 @@ latex_table = "\n".join(
     [
         "\\begin{table}[ht]",
         "    \\centering",
-        "    \\caption{False Negative Audit and Estimates}",
+        "    \\caption{Analysis of Omissions by the LLM}",
         "    \\label{tab:false_negative_audit_strata}",
         "    \\begin{tabularx}{\\textwidth}{Xrrrr}",
         "        \\toprule",
-        "        Stratum & Transcripts & Audits & \\shortstack{False negative rate\\\\(95\\% CI)} & \\shortstack{Estimated\\\\false negatives} \\\\",
+        "        Stratum & Transcripts & Audits & \\shortstack{False omission rate\\\\(95\\% CI)} & \\shortstack{Estimated\\\\false omissions} \\\\",
         "        \\midrule",
         *[f"        {row}" for row in latex_rows[:-1]],
         "        \\midrule",
@@ -249,7 +251,7 @@ latex_table = "\n".join(
         "    \\begin{minipage}{\\textwidth}",
         "        \\vspace{1em}",
         "        \\footnotesize",
-        "        \\textit{Notes:} The population consists of transcripts that were not LLM-validated. ``Flagged, not validated'' denotes transcripts with an original score of at least 75 whose average score after validation was below 75. A false negative is a transcript judged by the expert to contain collusive content despite not being LLM-validated. Stratum confidence intervals are Wilson intervals. The aggregate estimate weights strata by their population shares; its confidence interval uses the stratified-sampling variance estimator with finite-population corrections. Estimated counts equal the point estimate multiplied by the number of transcripts in the stratum.",
+        "        \\textit{Notes:} The population consists of transcripts that were not LLM-validated. ``Flagged, not validated'' denotes transcripts with an original score of at least 75 whose average score after validation was below 75. The false omission rate is the share of nonvalidated transcripts judged by the auditor to contain collusive content. Stratum confidence intervals are Wilson intervals. The aggregate estimate weights strata by their population shares; its confidence interval uses the stratified-sampling variance estimator with finite-population corrections. Estimated counts equal the point estimate multiplied by the number of transcripts in the stratum.",
         "    \\end{minipage}",
         "\\end{table}",
         "",
@@ -260,7 +262,7 @@ with open(TEX_PATH, "w", encoding="utf-8") as tex_file:
 
 with open(NOTE_PATH, "w", encoding="utf-8") as note_file:
     note_file.write(
-        "False-negative rate estimates from the stratified expert audit, produced "
+        "False omission rate estimates from the stratified expert audit, produced "
         "by src/post_query/analysis/false_negative_rate_analysis.py. Rates are "
         "reported as proportions. Stratum confidence intervals are 95% Wilson "
         "intervals. The aggregate point estimate uses population stratum weights; "

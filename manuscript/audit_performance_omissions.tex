@@ -8,20 +8,27 @@ the LLM as having collusive content. The false omission rate is the likelihood t
 collusive content (according to the human auditor) conditional on it not being identified by the LLM as 
 having collusive content.}
 
-To address this issue, the human audit was extended to a stratified random sample of 200 transcripts from the 
+To address this issue, the human audit was extended to a stratified random sample of
+\data{false_negative_rate/aggregate/audit_sample_size_int} transcripts from the
 pool of transcripts that were not validated by the LLM. This sample includes transcripts with an 
 initial score of at least 75 and a mean score for 11 queries below 75 (so it is LLM-flagged but not 
 LLM-validated) and those with an initial score below 75 (so it is not LLM-flagged).
-% [[[TODO]]] Include the audit results table and resolve the Online Appendix D reference.
-The results of that audit are in Table 5.\footnote{Details on how the stratification was performed are in Online Appendix D. The transcripts along with the auditor’s assessment can be found at the link in footnote 15.}
+% [[[TODO]]] Resolve the Online Appendix D reference.
+% [[[TODO]]] Add a link to the omissions worksheet once it is in the shared audit spreadsheet.
+The results of that audit are in Table~\ref{tab:false_negative_audit_strata}.\footnote{Details on how the stratification was performed are in Online Appendix D.}
 
-Of the 80 transcripts in the sample that were flagged but not validated by the LLM, 22.8\% of them were 
-assessed to have collusive content by the human auditor. While that is lower than the 36.2\% true 
-discovery rate for the top 301 LLM-validated transcripts, 22.8\% is still a substantive false 
-omission rate. Turning to transcripts that were not LLM-flagged, there was collusive content in 12.0\% 
-of transcripts with initial scores in [70,74) and 14.3\% with initial scores in [65,69); smaller but 
-still non-trivial. However, when the LLM gives an initial score below 65, it is extremely rare for 
-there to be collusive content.
+\input{../data/outputs/tables/false_negative_rate_estimates.tex}
+
+Of the \data{false_negative_rate/strata/flagged_not_validated/audit_sample_size_int} transcripts in the sample
+that were flagged but not validated by the LLM,
+\data{false_negative_rate/strata/flagged_not_validated/false_negative_rate_pct_percentage1}
+were assessed to have collusive content by the human auditor. This false omission rate is substantial,
+though lower than the \data{audit/true_positive_rate_pct_percentage1} true discovery rate for the top
+\data{audit/sample_count_int} LLM-validated transcripts. Among transcripts that were not LLM-flagged,
+the auditor found collusive content in \data{false_negative_rate/strata/score_70_74/false_negative_rate_pct_percentage1}
+of audited transcripts with initial scores of 70--74 and
+\data{false_negative_rate/strata/score_65_69/false_negative_rate_pct_percentage1} of those with scores of 65--69.
+The rate was lower in the strata with initial scores below 65.
 
 While the LLM does miss some transcripts with collusive content, the false omission rate is reasonable and tends to be smaller with a lower LLM score. 
 If one is particularly intent on not omitting transcripts with collusive content, it
