@@ -161,7 +161,7 @@ def make_latex_panel_a(panel):
         r"\textbf{Panel A: Boolean classification flags} \\[0.25em]" "\n" +
         r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrr}" "\n"
         r"\toprule" "\n"
-        r"Variable & $N$ & Count (True) & Percent (True) \\" "\n"
+        r"Variable & $N$ & Count & Percent \\" "\n"
         r"\midrule" "\n" +
         rows + "\n" +
         r"\bottomrule" "\n"
