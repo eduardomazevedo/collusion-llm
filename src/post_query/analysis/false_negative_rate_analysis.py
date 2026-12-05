@@ -25,6 +25,7 @@ import config
 #%%
 SAMPLE_PATH = os.path.join(config.ROOT, "assets", "false_negative_audit_sample.csv")
 RESULTS_PATH = os.path.join(config.ROOT, "assets", "false_negative_audit_results.csv")
+ANALYSIS_PATH = os.path.join(config.DATA_DIR, "datasets", "main_analysis_dataset.feather")
 OUTPUT_DIR = os.path.join(config.DATA_DIR, "outputs", "tables")
 OUTPUT_PATH = os.path.join(OUTPUT_DIR, "false_negative_rate_estimates.csv")
 TEX_PATH = os.path.join(OUTPUT_DIR, "false_negative_rate_estimates.tex")
@@ -39,14 +40,6 @@ STRATA = [
     "Original score 50--64",
     "Original score 0--49",
 ]
-
-POPULATION_SIZES = {
-    "Originally flagged but not validated": 3_760,
-    "Original score 70--74": 3_270,
-    "Original score 65--69": 4_233,
-    "Original score 50--64": 7_289,
-    "Original score 0--49": 479_439,
-}
 
 #%%
 print(f"Loading fixed audit sample: {SAMPLE_PATH}")
@@ -101,15 +94,36 @@ if not audit_df["expert_rating"].isin(["T", "F"]).all():
     )
 
 #%%
+print(f"Calculating population weights from {ANALYSIS_PATH}")
+analysis = pd.read_feather(
+    ANALYSIS_PATH,
+    columns=["transcriptid", "llm_flag", "llm_validation_flag", "original_score"],
+).set_index("transcriptid", verify_integrity=True)
+nonvalidated = analysis.loc[~analysis["llm_validation_flag"].eq(True).fillna(False)]
+population_strata = pd.cut(
+    nonvalidated["original_score"],
+    bins=[0, 50, 65, 70, 75],
+    labels=list(reversed(STRATA[1:])),
+    right=False,
+).astype("string")
+population_strata.loc[nonvalidated["llm_flag"].eq(True).fillna(False)] = STRATA[0]
+if population_strata.isna().any():
+    raise ValueError("Some nonvalidated transcripts could not be assigned to an audit stratum")
+sample_strata = audit_df["transcriptid"].map(population_strata)
+if not sample_strata.eq(audit_df["stratum"]).fillna(False).all():
+    raise ValueError("Some fixed audit transcripts are absent or in a different population stratum")
+population_sizes = population_strata.value_counts()
+
+#%%
 alpha = 1 - CONFIDENCE_LEVEL
-population_total = sum(POPULATION_SIZES.values())
+population_total = len(nonvalidated)
 rows = []
 aggregate_variance = 0.0
 
 print("\nCalculating stratum estimates:")
 for stratum in STRATA:
     stratum_df = audit_df[audit_df["stratum"] == stratum]
-    population_size = POPULATION_SIZES[stratum]
+    population_size = int(population_sizes[stratum])
     audit_sample_size = len(stratum_df)
     audited_false_negatives = int(stratum_df["expert_rating"].eq("T").sum())
     false_negative_rate = audited_false_negatives / audit_sample_size

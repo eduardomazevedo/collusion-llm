@@ -463,7 +463,8 @@ rule false_negative_rate_analysis:
     """
     input:
         sample="assets/false_negative_audit_sample.csv",
-        results="assets/false_negative_audit_results.csv"
+        results="assets/false_negative_audit_results.csv",
+        dataset="data/datasets/main_analysis_dataset.feather"
     output:
         csv="data/outputs/tables/false_negative_rate_estimates.csv",
         tex="data/outputs/tables/false_negative_rate_estimates.tex",
