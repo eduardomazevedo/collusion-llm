@@ -45,6 +45,16 @@ INTERNAL_SCORE_BUCKET_HISTOGRAM_OUTPUTS = [
     f"{INTERNAL_SCORE_BUCKET_HISTOGRAM_DIR}/mean_score_histograms_by_initial_bucket.txt",
 ]
 
+SCATTER_SCORE_EXTENSIONS = ("_1x1.png", "_1x1.pdf", "_16x9.png", "_16x9.pdf", ".txt")
+FLAGGED_SCORE_SCATTER = multiext(
+    "data/outputs/figures/scatter_scores_original_vs_mean_flagged",
+    *SCATTER_SCORE_EXTENSIONS,
+)
+EXPANDED_SCORE_SCATTER = multiext(
+    "data/outputs/figures/scatter_scores_original_vs_mean",
+    *SCATTER_SCORE_EXTENSIONS,
+)
+
 rule all:
     input:
         "data/datasets/queries.sqlite",
@@ -100,7 +110,8 @@ rule all:
         # Score distribution figures
         "data/outputs/figures/original_score_entire_sample_16x9.pdf",
         "data/outputs/figures/mean_score_validated_samples_16x9.pdf",
-        "data/outputs/figures/scatter_scores_original_vs_mean_16x9.pdf",
+        FLAGGED_SCORE_SCATTER,
+        EXPANDED_SCORE_SCATTER,
         f"{INTERNAL_SCORE_BUCKET_HISTOGRAM_DIR}/mean_score_histograms_all_initial_buckets_portrait.pdf",
         "data/outputs/tables/projected_full_sample_llm_validation.csv",
         "data/constants/.populated"
@@ -504,9 +515,19 @@ rule score_histogram_figures:
     shell:
         f"{PYTHON_CMD} src/post_query/analysis/fig_scores_histogram.py"
 
+rule scatter_scores_flagged_figure:
+    """Generate Figure 4 using the original LLM-flagged validation sample."""
+    input:
+        "data/datasets/main_analysis_dataset.feather",
+        "data/datasets/top_transcripts_data.csv"
+    output:
+        FLAGGED_SCORE_SCATTER
+    shell:
+        f"{PYTHON_CMD} src/post_query/analysis/fig_scatter_scores_flagged.py"
+
 rule scatter_scores_figure:
     """
-    Generate Figure 4 by comparing original LLM scores to eleven-query means.
+    Generate the expanded scatter for the false-negative analysis.
     Combines the original flagged sample with the below-threshold repetition sample.
     """
     input:
@@ -514,7 +535,7 @@ rule scatter_scores_figure:
         "data/intermediaries/score_bin_repeat_sample.csv",
         "data/datasets/queries.sqlite"
     output:
-        scatter_16x9="data/outputs/figures/scatter_scores_original_vs_mean_16x9.pdf"
+        EXPANDED_SCORE_SCATTER
     shell:
         f"{PYTHON_CMD} src/post_query/analysis/fig_scatter_scores.py"
 

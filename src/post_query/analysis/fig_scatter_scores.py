@@ -1,4 +1,4 @@
-"""Generate the original-versus-mean LLM score scatter used in Figure 4.
+"""Generate the expanded score scatter for the false-negative analysis.
 
 The figure combines the original LLM-flagged validation sample with the later
 below-threshold score-bin repetition sample. Each transcript has an original
@@ -268,7 +268,7 @@ if __name__ == "__main__":
         "Scatter plot of original LLM scores against mean scores across eleven "
         "identical queries. The figure combines the original LLM-flagged "
         "validation sample with the later stratified sample of transcripts whose "
-        "original scores were below 75. Large red dots are conditional means in "
+        "original scores were below 75. Large dots are conditional means in "
         "five-point original-score bins, with black bars showing 95% confidence "
         "intervals. The dashed horizontal and vertical lines mark the validation "
         "and original flagging thresholds of 75, respectively. Produced by "
