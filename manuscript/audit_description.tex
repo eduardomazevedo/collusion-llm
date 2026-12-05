@@ -102,10 +102,8 @@ transcript a high score. In some cases, there is no relevant content in
 which case it is labelled \textquotedblleft no content\textquotedblright .\footnote{%
 Consistent with the conventional use of  the term, the true (false) positive 
 rate is the likelihood that the LLM identifies a transcript as having collusive 
-content conditional on it having (not having) collusive content, according to 
-the human auditor. We refer to the true discovery rate as the likelihood that 
-the transcript has collusive content (according to the human auditor) conditional 
-on it being identified (or discovered) by the LLM as having collusive content. 
-The false discovery rate is the likelihood that the transcript does not have 
-collusive content (according to the human auditor) conditional on it being 
-identified (or discovered) by the LLM as having collusive content.}
+content conditional on it having (not having) collusive content, according to
+the human auditor. For final performance, identification means LLM validation.
+In the audited LLM-validated sample, the true discovery rate is the share of transcripts
+that the auditor judged to contain collusive content. The false discovery rate is the
+share that the auditor judged to lack collusive content.}

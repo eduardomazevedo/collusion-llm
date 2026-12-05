@@ -92,8 +92,8 @@ a threshold score of 75 weeds out more than 99\% of company transcripts.
 However, there is a randomness in the LLM's output which makes it critical to 
 run multiple queries. Doing so another ten times and using the mean score weeds
 out another 86\%. This leaves us with 0.12\% of the corpus. Critically, the
-LLM is able to rediscover a substantive number of the collusive messages from
-the benchmark sample and almost entirely excludes the noncollusive messages for
-a very low false positive rate. 
+LLM validates a substantive number of the collusive messages from
+the benchmark sample and almost entirely excludes the noncollusive messages at validation,
+yielding a very low final false positive rate.
 Finally, it is finding much more collusive content in sectors known to be 
 prone to collusion.

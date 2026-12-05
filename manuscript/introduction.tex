@@ -175,8 +175,9 @@ and price signaling (\textcite{byrne2019learning}, \textcite{byrne2025platforms}
 The study's second objective is to contribute to enforcement by developing a 
 screening tool for collusion. The LLM's 
 ability to identify a diverse array of collusive content is impressive. At 
-the same time, the false discovery rate is 64\% (where a false discovery means 
-the LLM says there is collusive content but the human expert disagrees). 
+the same time, the false discovery rate in the audited sample is
+\data{summary_stats/tagging_performance/human_audit_false_positive_rate_pct_percentage0}
+(where a false discovery means the transcript passed LLM validation but the human expert found no collusive content).
 However, if only a small percentage of company transcripts genuinely have 
 collusive content - which seems reasonable - then even a low error rate will 
 produce many false discoveries. Thus, a high false discovery rate may 

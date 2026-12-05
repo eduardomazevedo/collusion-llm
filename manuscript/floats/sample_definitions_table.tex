@@ -27,8 +27,8 @@ Subset of the full dataset that the best-performing LLM flagged with an initial 
 Top LLM-flagged transcripts re-scored using the same prompt (setting the LLM "temperature" parameter to 1 to allow variation in output for any given transcript-prompt input pair); we keep only those whose \emph{average} score remains $\ge 75$.
 
 \vspace{1em}
-\textbf{Human-audited LLM-flagged transcripts} (N = \data{summary_stats/tagging_performance/human_audit_sample_count_int}) \\
-Manual audit of the highest-scoring \data{summary_stats/tagging_performance/human_audit_sample_count_int} transcripts; audits indicate \data{summary_stats/tagging_performance/human_audit_tagged_count_int} true positives (\data{summary_stats/tagging_performance/human_audit_rate_pct_percentage}) and \data{summary_stats/tagging_performance/human_audit_false_positive_rate_pct_percentage} false positives.
+\textbf{Human-audited LLM-validated transcripts} (N = \data{summary_stats/tagging_performance/human_audit_sample_count_int}) \\
+Manual audit of the highest-scoring \data{summary_stats/tagging_performance/human_audit_sample_count_int} LLM-validated transcripts; audits indicate \data{summary_stats/tagging_performance/human_audit_tagged_count_int} true discoveries (\data{summary_stats/tagging_performance/human_audit_rate_pct_percentage}) and a false discovery rate of \data{summary_stats/tagging_performance/human_audit_false_positive_rate_pct_percentage}.
 
 \vspace{0.5em}
 \hrule height 0.8pt

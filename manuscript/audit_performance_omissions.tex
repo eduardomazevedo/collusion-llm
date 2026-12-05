@@ -1,12 +1,9 @@
-Thus far, we have examined the frequency with which transcripts identified by the LLM as having collusive content 
-actually do have collusive content as assessed by the human auditor, which we have referred to as the true discovery 
-rate. Of course, the LLM is weeding out more than 99\% of the transcripts which raises the question of how frequently 
-those transcripts contain collusive content, which we will call the false omission rate; that is, a transcript 
-was inappropriately omitted by the LLM.\footnote{The true omission rate is the likelihood that the transcript 
-does not have collusive content (according to the human auditor) conditional on it not being identified by 
-the LLM as having collusive content. The false omission rate is the likelihood that the transcript does have 
-collusive content (according to the human auditor) conditional on it not being identified by the LLM as 
-having collusive content.}
+Thus far, we have examined the true discovery rate, the share of audited LLM-validated transcripts
+that the human auditor judged to contain collusive content. The LLM leaves more than 99\% of the transcripts
+unvalidated, which raises the question of how frequently those transcripts contain collusive content.
+We call this share the false omission rate.\footnote{The true omission rate is the share of nonvalidated
+transcripts that the human auditor would judge to lack collusive content. The false omission rate is the
+share that the auditor would judge to contain collusive content.}
 
 To address this issue, the human audit was extended to a stratified random sample of
 \data{false_negative_rate/aggregate/audit_sample_size_int} transcripts from the
