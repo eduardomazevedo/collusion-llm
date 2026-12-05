@@ -21,16 +21,27 @@ benchmark sample of \data{summary_stats/tagging_performance/benchmark_sample_cou
 
 
 With the benchmark sample in hand, we developed and evaluated 
-prompts and experimented with different LLM models (see Online Appendix~\ref{sec:app_prompt_comparison}).\footnote{Recent work by \textcite{asirvatham2026gpt} supports our approach in prompting, variable extraction, and benchmarking through a more generalized package that uses OpenAI LLMs on a selection of tasks. They also highlight using such LLMs as ``measurement tools'' and showcase ways to improve reliability and validity of LLM output.} We ultimately selected \textit{gpt-4o-mini} (temperature=1.0) and the following zero-shot prompt:
+prompts and experimented with different LLM models 
+(see Online Appendix~\ref{sec:app_prompt_comparison}).\footnote{Recent work by \textcite{asirvatham2026gpt} supports our approach in prompting, variable extraction, and benchmarking through a more generalized package that uses OpenAI LLMs on a selection of tasks. They also highlight using such LLMs as ``measurement tools'' and showcase ways to improve reliability and validity of LLM output.} 
+We ultimately selected \textit{gpt-4o-mini} (temperature=1.0).\footnote{Setting a zero or 
+low temperature to make outputs more deterministic was considered but we decided to keep the 
+default temperature of 1.0 and addressed output variability with multiple queries. 
+Performing repeated queries also informs us of the extent of classification uncertainty.} It was run
+with the following zero-shot prompt:
 \begin{quote}
     \begin{minipage}{\linewidth}
     \textit{You’re an expert in detecting subtle collusive intent in company earnings calls. You know firms can try to avoid scrutiny if they express intentions to reduce supply or increase prices, or they can imply it would be good if industry capacity were limited or prices were kept high. Analyze the following transcript of a public company communication and identify any signs that the company is trying to coordinate with competitors to limit capacity or keep prices high. Provide a score from 0 to 100, where 0 means no evidence of collusive intent and 100 means strong evidence of collusive intent. Additionally, provide a very brief explanation of your assessment. Also provide a list of excerpts that support your assessment.}
     \end{minipage}
 \end{quote}
 
-This prompt was crafted to mention the broad types of collusive actions 
-(i.e. maintaining high prices, limiting capacity), and specify 
-clearly that we target a company's intention to coordinate on such actions.
+In designing the prompt, we chose to have the LLM focus on the most common forms of collusion: 
+raising prices, reducing outputs, and limiting capacities. Future research can expand the set 
+of competitive instruments over which firms may coordinate. In addition, a 
+zero-shot prompt was chosen to avoid anchoring the LLM to certain examples which could make it more 
+difficult to find novel forms of collusive content. The prompt was also kept brief and 
+general to give the LLM the opportunity to use its pre-training understanding of 
+“collusive intent” which provides a useful baseline. Again, future research can explore 
+more detailed instructions with examples and supervised learning.
 
 \textbf{Large-scale analysis of Capital IQ transcripts}
 

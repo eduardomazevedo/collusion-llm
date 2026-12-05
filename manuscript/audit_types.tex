@@ -21,7 +21,12 @@ give a rough sense of its frequency.}
 \end{enumerate}
 
 \subsection{Category 1: The industry has reduced supply or capacity and references competitors or the industry in a manner supportive of such conduct}
-The most common collusive content is that the industry has reduced supply or capacity and refers to competitors or the industry to facilitate such conduct. This type of content is present in 37\% of the \data{audit/true_positive_count_int} true positive transcripts. In emphasizing supply or capacity cuts, a firm may highlight how those reductions are in the industry's best interests. For example:\footnote{For each quoted excerpt, we include in square brackets the company name, event type, and date, as reported in Compustat, corresponding to the original transcript that was provided in the LLM query. While previously documented cases like airlines are in the set of true positives, we chose not to use excerpts from them (even though some are highly illustrative) in order to focus on new episodes identified by the LLM. As the passages are from the LLM-generated excerpts, the sentences may be from different parts of the transcript and not appear together as they are presented here.}
+The most common collusive content is that the industry has reduced supply or capacity and refers to competitors or the industry to facilitate such conduct. 
+This type of content is present in 37\% of the \data{audit/true_positive_count_int} true discovery transcripts. In emphasizing supply or capacity cuts, a 
+firm may highlight how those reductions are in the industry's best interests. 
+For example:\footnote{For each quoted excerpt, we include in square brackets the company name, event type, and date, as reported in Compustat, 
+corresponding to the original transcript that was provided in the LLM query. While previously documented cases like airlines are in the set of 
+true discoveries, we chose not to use excerpts from them (even though some are highly illustrative) in order to focus on new episodes identified by the LLM. As the passages are from the LLM-generated excerpts, the sentences may be from different parts of the transcript and not appear together as they are presented here.}
 
 \begin{quote}
 ``Other companies in our industry have announced considerable domestic downtime and capacity closures [and] share my philosophy that if you can't sell it or you can't use it, you shouldn't make it.'' \\
@@ -247,3 +252,113 @@ Finally, one transcript facilitated hub-and-spoke collusion as a manufacturer-hu
 ``We will not oversupply the market [and] we hope that our dealers will follow suit and stop competing with themselves.'' \\
 \mbox{[\data{quoted_excerpt_labels/audit_types/q548932}]}
 \end{quote}
+
+\subsection{False Discoveries}
+
+Out of the \data{audit/sample_count_int} LLM-validated transcripts with the highest scores, \data{audit/false_positive_count_int} were classified 
+by the human auditor as false discoveries. Of those, 29 lacked any relevant content. In examining the other 163 transcripts, 
+a content analysis finds that most of them refer to a firm’s own conduct or the state of market competition but do not 
+connect it to the conduct of competitors or the industry and thereby falls short of facilitating coordinated conduct. The 
+most common cases involve a firm refers to reducing supply or capacity or raising prices but without suggesting this is appropriate for the industry. 
+Other common cases refer to higher prices, pricing power, or industry consolidation. In some 
+instances, the firm attributes consolidation to too much supply or capacity or too many firms.
+Here we describe the most common content that appeared in the LLM's excerpts and seemed to be the reason for the LLM assigning a high score.
+
+67 of the \data{audit/false_positive_count_int} transcripts referred to a firm reducing, restricting, or managing its supply or capacity in a manner consistent with higher prices or avoiding lower prices. However, it did not say or suggest that this conduct is something the industry should or will or needs to do.
+
+\begin{quote}
+``Our intention [is] to maintain a disciplined sales approach. Rather than selling at material decrease prices. We implemented a strategy to hold back product [and] resulting in a significant buildup of the inventories.'' \\
+\mbox{[\data{quoted_excerpt_labels/audit_errors/q298141}]}
+\end{quote}
+
+\begin{quote}
+``We stand by our strategy of not forsaking value for volume and protecting our profitability with continued actions on our cost structure [and we] cut our production capacity.'' \\
+\mbox{[\data{quoted_excerpt_labels/audit_errors/q458895}]}
+\end{quote}
+
+\noindent By noting its leadership position or forecasting constrained industry supply, some announcements do get close to suggesting that firms coordinate on reducing supply or capacity.
+
+\begin{quote}
+``Our first step is to stop the significant price declines. The most important tool that we have to accomplish this is to reduce capacity to get glass supply in line with market demand. When you're more than half the market, that really adds up.'' \\
+\mbox{[\data{quoted_excerpt_labels/audit_errors/q252936}]}
+\end{quote}
+
+\begin{quote}
+``Additional capacity reductions can be expected [and] we forecast an extended period when the … industry operates a smaller, more profitable footprint. Our outlook is for lumber pricing to gradually increase.'' \\
+\mbox{[\data{quoted_excerpt_labels/audit_errors/q654876}]}
+\end{quote}
+
+48 of the transcripts refer to higher prices - whether noting having raised prices or expressing a need to raise prices - or to pricing power. Such a statement might be made in the context of reducing supply.
+
+\begin{quote}
+``We reduced our … production capacity by more than 20\% [and] we have already announced another 20\% price hike. We have started to see the sign of improving pricing trend.'' \\
+\mbox{[\data{quoted_excerpt_labels/audit_errors/q638665}]}
+\end{quote}
+
+\begin{quote}
+``We're going to... be price stewards. We don't chase volume with price.'' \\
+\mbox{[\data{quoted_excerpt_labels/audit_errors/q422806}]}
+\end{quote}
+
+\noindent In several transcripts, a firm announced it was striving to avoid lowering prices.
+
+\begin{quote}
+``We concluded that lowering price to gain share in a market like we are experiencing this year was not the right strategy.'' \\
+\mbox{[\data{quoted_excerpt_labels/audit_errors/q375619}]}
+\end{quote}
+
+\begin{quote}
+``[We are] idling significant chunks of our assets and slashing our participation in weak markets. We're not just going to participate in those weak markets because it's a chase down into the mud.'' \\
+\mbox{[\data{quoted_excerpt_labels/audit_errors/q662160}]}
+\end{quote}
+
+\noindent A firm indicated a strategy to strengthen pricing power.
+
+\begin{quote}
+``We're in the early stages of having a terrific opportunity over the next 5 years to be in a position where we can increase the returns at our disposal facilities, primarily through price. We’re one of the only players with a little bit of excess capacity left.'' \\
+\mbox{[\data{quoted_excerpt_labels/audit_errors/q190678}]}
+\end{quote}
+
+\noindent A firm described how it is being more disciplined and less aggressive which, if it had expressed competitors acting 
+or needing to act in a similar manner, would have been classified as collusive content.
+
+\begin{quote}
+``We are not chasing market share. We are focusing on quality customers and then driving spend on our network by our existing customers.'' \\
+\mbox{[\data{quoted_excerpt_labels/audit_errors/q643679}]}
+\end{quote}
+
+\begin{quote}
+``We have … implemented Microchip's disciplined pricing process … to ensure that we are competitive and don't chase bad business in the pursuit of profitless prosperity.'' \\
+\mbox{[\data{quoted_excerpt_labels/audit_errors/q320228}]}
+\end{quote}
+
+\noindent A firm noted that it has market power or what the sources of market power are. 
+
+\begin{quote}
+``Supply is having a harder time to react to demand [and] that's [where] we're getting the pricing power.'' \\
+\mbox{[\data{quoted_excerpt_labels/audit_errors/q401404}]}
+\end{quote}
+
+\begin{quote}
+``We expect to continue to implement favorable pricing actions … due to capacity constraints in our industry. We are operating today in a very strong demand environment without enough industry capacity to meet that demand and expect that to continue into the future.'' \\
+\mbox{[\data{quoted_excerpt_labels/audit_errors/q593253}]}
+\end{quote}
+
+\noindent Some transcripts refer to reduced industry supply or capacity but only in the context of stating it as a fact. Still, the announcements are getting close to content that may encourage competitors to reduce supply or capacity.
+
+\begin{quote}
+``[There is] limited new barge construction in the industry and many units going in for maintenance. So we should have a net decline this year in supply. Nobody is really panicking and trying to go out and build any new equipment right now.'' \\
+\mbox{[\data{quoted_excerpt_labels/audit_errors/q327107}]}
+\end{quote}
+
+In 14 transcripts, the firm refers to industry consolidation by noting that it has been consolidating, needs to consolidate, or will consolidate.
+
+\begin{quote}
+``We expect the industry will consolidate to approximately 5 Pan-India players. Once that happens, the industry will further see tariff hardening, with pricing power returning.'' \\
+\mbox{[\data{quoted_excerpt_labels/audit_errors/q321900}]}
+\end{quote}
+
+In summing up, the LLM identified instances in which a firm’s message was consistent with less competition in that it referred to reducing supply or capacity 
+or raising or at least not lowering prices. However, the firm did not link such content to industry conduct in a manner that encourages 
+similar conduct by competitors. The LLM failed in ensuring that such a link was present in the firm’s message. 
+

@@ -1,0 +1,27 @@
+Thus far, we have examined the frequency with which transcripts identified by the LLM as having collusive content 
+actually do have collusive content as assessed by the human auditor, which we have referred to as the true discovery 
+rate. Of course, the LLM is weeding out more than 99\% of the transcripts which raises the question of how frequently 
+those transcripts contain collusive content, which we will call the false omission rate; that is, a transcript 
+was inappropriately omitted by the LLM.\footnote{The true omission rate is the likelihood that the transcript 
+does not have collusive content (according to the human auditor) conditional on it not being identified by 
+the LLM as having collusive content. The false omission rate is the likelihood that the transcript does have 
+collusive content (according to the human auditor) conditional on it not being identified by the LLM as 
+having collusive content.}
+
+To address this issue, the human audit was extended to a stratified random sample of 200 transcripts from the 
+pool of transcripts that were not validated by the LLM. This sample includes transcripts with an 
+initial score of at least 75 and a mean score for 11 queries below 75 (so it is LLM-flagged but not 
+LLM-validated) and those with an initial score below 75 (so it is not LLM-flagged).
+The results of that audit are in Table 5.\footnote{Details on how the stratification was performed are in Online Appendix D. The transcripts along with the auditor’s assessment can be found at the link in footnote 15.}
+
+Of the 80 transcripts in the sample that were flagged but not validated by the LLM, 22.8\% of them were 
+assessed to have collusive content by the human auditor. While that is lower than the 36.2\% true 
+discovery rate for the top 301 LLM-validated transcripts, 22.8\% is still a substantive false 
+omission rate. Turning to transcripts that were not LLM-flagged, there was collusive content in 12.0\% 
+of transcripts with initial scores in [70,74) and 14.3\% with initial scores in [65,69); smaller but 
+still non-trivial. However, when the LLM gives an initial score below 65, it is extremely rare for 
+there to be collusive content.
+
+While the LLM does miss some transcripts with collusive content, the false omission rate is reasonable and tends to be smaller with a lower LLM score. 
+If one is particularly intent on not omitting transcripts with collusive content, it
+argues for an initial score threshold of 70 rather than 75 but clearly the threshold should be at least 65.

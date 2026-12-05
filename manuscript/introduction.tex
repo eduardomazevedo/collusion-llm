@@ -31,7 +31,7 @@ for ``capacity discipline'' and commending the industry when it was achieved.
 The empirical analysis of \textcite{aryal2022coordinated} showed that these
 announcements did cause significant capacity reductions.
 
-There have also been some cases pursued by competition agencies. Under
+There have also been a few cases pursued by competition agencies. Under
 \S~5 of the Federal Trade Commission Act, the Federal Trade Commission
 issued consent decrees prohibiting certain public communications in the
 markets for print advertising and one-way truck rentals. The Dutch
@@ -43,22 +43,11 @@ investigation is the novel claim that the tiremakers may have used `public
 communications,' in particular earnings calls, as part of a strategy to
 collude over prices.''\footnote{%
 Nicholas Hirst and Jean Comte, ``Michelin tells court there's `no evidence'
-underpinning EU cartel raids,'' MLex, March 5, 2025.} While there have been
-few prosecutions under \S~1 of the Sherman Act by the U.S. Department of
-Justice's Antitrust Division, it is not because such cases cannot
-succeed.\footnote{%
-To our knowledge, the last case was more than thirty years ago. It
-involved advance price announcements in the airlines industry (\textcite{borenstein2004rapid}) rather than
-announcements referencing rival firms' conduct. That case was less egregious than the aforementioned airlines
-``capacity discipline'' episode.} Courts have recognized that ``collusive
-communications can be based upon circumstantial evidence and can occur in
-speeches at industry conferences, announcements of future prices,
-statements on earnings calls, and in other public ways.''\footnote{\textit{In re Delta/AirTran Baggage Fee
-Antitrust Litig}., 733 F. Supp. 2d 1348, 1360 (N.D. Ga. 2010).}
+underpinning EU cartel raids,'' MLex, March 5, 2025.} }
 
-This study has two objectives. First, to advance our understanding of collusion through public communications. 
+This study has two objectives. First, it is to advance our understanding of collusion through public communications. 
 This type of collusive practice has only recently been the subject of analysis and, consequently, little is known about it. 
-Second, to improve enforcement. There is the concern that the 
+Second, it is to improve enforcement. There is the concern that the 
 few cases thus far pursued by public and private enforcers may be only the tip of the iceberg. 
 
 Achieving these objectives requires discovering communications with collusive content. When collusion involves private 
@@ -68,22 +57,20 @@ communications are in the public domain. The challenge is instead akin to findin
 There is a massive volume of public communications produced by thousands of companies and reviewing it all 
 in search of possible collusive content would seem a fool's errand.
 
-To tackle this problem, we employ natural language processing using a large language model (LLM) to detect collusive content.
-We define "collusive content" 
-as content that facilitates coordinated conduct among competitors to reduce competition. 
-Across NLP benchmarks, modern LLMs substantially outperform traditional methods on nuanced understanding tasks (\textcite{brown2020language}; \textcite{openai2023gpt4}).
+To tackle this problem, we employ natural language processing using a large language model (LLM) to detect collusive content; that is, content that 
+facilitates coordinated conduct among competitors to reduce competition.\footnote{To be clear, we are not claiming that "collusive content" is evidence of an illegal agreement 
+under Section 1 of the Sherman Act or Article 101 of the TFEU. The objective of this study is more modest: it is to discover and analyze content facilitating collusion. 
+That is the initial step in identifying possible evidence of an illegal agreement. For a discussion of the use of public communication as evidence, see Harrington (2022).} 
+Across natural language processing benchmarks, modern LLMs substantially outperform traditional methods on nuanced understanding tasks (\textcite{brown2020language}; \textcite{openai2023gpt4}).
 
-Using the LLM, we discover many previously unidentified company transcripts containing collusive content. With those 
+Using an LLM, we discover many previously unidentified company transcripts containing collusive content. With those 
 transcripts, we organize the associated collusive content to better understand how it could 
 affect competition. While we do not explore the effect of this communication on prices or quantities, our study 
-produces a set of candidate markets for conducting such an empirical analysis. 
-We hope researchers will exploit it. Turning to the enforcement objective, we show how the LLM can be used by 
+produces a set of candidate markets for conducting such an empirical analysis which we hope 
+researchers will exploit. Turning to the enforcement objective, we show how an LLM can be part of a screening program by 
 competition agencies and plaintiff law firms to identify possible cases to prosecute or litigate.  
-The analysis of the content used in such communications provides the basis for writing guidelines to instruct 
-firms what they should not be saying and what content may be the basis for an investigation.
 
-
-We discuss practical issues and limitations of the approach. The first step is to properly design a prompt. Guided 
+With this approach, the first step is to properly design a prompt. Guided 
 by some previously documented cases of collusion with public announcements, we experimented 
 with prompts and refined them to find one effective at flagging transcripts with collusive content. A scoring 
 process was then constructed by which the LLM assigns a score to each transcript. With the prompt 
@@ -186,20 +173,20 @@ messages (\textcite{cramton2000collusive}, \textcite{harrington2025nonexpress}),
 and price signaling (\textcite{byrne2019learning}, \textcite{byrne2025platforms}).}
 
 The study's second objective is to contribute to enforcement by developing a 
-screening tool for collusion involving public communications. The LLM's 
+screening tool for collusion. The LLM's 
 ability to identify a diverse array of collusive content is impressive. At 
-the same time, the false positive rate is 64\% (where a false positive means 
+the same time, the false discovery rate is 64\% (where a false discovery means 
 the LLM says there is collusive content but the human expert disagrees). 
 However, if only a small percentage of company transcripts genuinely have 
 collusive content - which seems reasonable - then even a low error rate will 
-produce many false positives. Thus, a high false positive rate may 
+produce many false discoveries. Thus, a high false discovery rate may 
 be inevitable. What is crucial for enforcement is that the LLM identifies 
 collusive content that can be the basis for an investigation. Our takeaway is that 
 an LLM, when complemented with human oversight, can be part of an effective 
 screening program. To show proof of concept, we provide a case study of the 
 Brazilian domestic airline industry. The LLM identifies suspicious content 
-and subsequent examination reveals convincing evidence of two airlines 
-effectively communicating to coordinate a reduction in their capacities.
+and subsequent examination reveals convincing evidence that the two major airlines 
+communicated a plan to reduce their capacities and succeeded in doing so.
 
 This second contribution adds to the growing literature on 
 cartel screening. Generally, screening involves looking for collusion
@@ -221,7 +208,7 @@ rather than numerical data and fits into a body of work on ``text as data''
 \textbf{Literature Review }
 
 Most relevant to our study is the recent literature on the use of public
-disclosures to facilitate collusion. Exploring the choice of firms to
+disclosures to facilitate collusion. Exploring firms' decision to
 collude through private or public communications, \textcite{bourveau2020corporate}
 find that as cartel enforcement against explicit collusion
 increases - as measured by the rise in leniency programs - firms reveal more
@@ -260,7 +247,7 @@ collusion. Our study's objectives require finding new episodes in which
 public announcements facilitate coordinated conduct. The most 
 closely related study is
 \textcite{duso2025public} which is the first to apply
-Natural Language Processing to a large corpus of company public
+natural language processing to a large corpus of company public
 announcements in search of collusion. Rather than use an LLM, they use a
 dictionary approach as in \textcite{aryal2022coordinated} and \textcite{sheng2024public}.
 Bigrams - or pairs of words - are defined to capture a firm referring to its

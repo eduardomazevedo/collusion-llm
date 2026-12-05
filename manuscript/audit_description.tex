@@ -46,23 +46,25 @@ by the LLM.\footnote{%
 Quoting from the prompt, the LLM was instructed to \textquotedblleft provide
 a list of excerpts that support your assessment.\textquotedblright\ Reading
 only the excerpts and not the entire transcript was done as a time-saving
-device. It could downward bias the true positive rate if the LLM properly
-identifies a transcript as containing collusive content but does not always
+device. That could reduce the perceived performance of the LLM should the LLM 
+properly identify a transcript as containing collusive content but fail to 
 include sufficient relevant material in the excerpts to allow a human
-auditor to draw the same conclusion. Another reason for focusing on the
-excerpts is that a competition agency's protocol in using an LLM could
-involve reading only the excerpts in order to save on the agency's human
-resources. In that case, the LLM's efficacy in extracting passages to put in
+auditor to draw the same conclusion. However, if a competition agency's protocol 
+when using an LLM is to have an employee only read the excerpts (in order to save 
+on the use of human resources) then the LLM's efficacy in extracting passages to put in
 excerpts is relevant to its performance.} In order to make for a more
 independent judgment, the human auditor did not read the LLM's explanation
-for its score.\footnote{%
-Quoting from the prompt, the LLM was instructed to \textquotedblleft provide
-a very brief explanation of your assessment.\textquotedblright} The human
+for its score. The human
 auditor was aware that the LLM had given the transcript a high score and
 thus knew the LLM had rated the content as collusive. It is possible this
 knowledge could bias the auditor's evaluation though we have no reason to think it
 did.\footnote{%
-All information used by the human auditor is available at \href{https://docs.google.com/spreadsheets/d/1P_6i2wgsuJwIe1ML3wEp_iNEIZQtI8nj/edit?usp=share_link&ouid=103675238077291434889&rtpof=true&sd=true}{this link}. It includes the audited transcript identifiers, manual assessments, and supporting coding notes so that the reader may make their own judgment.}
+All information used by the human auditor, along with their assessment, is available at \href{https://docs.google.com/spreadsheets/d/1P_6i2wgsuJwIe1ML3wEp_iNEIZQtI8nj/edit?usp=share_link&ouid=103675238077291434889&rtpof=true&sd=true}{this link}.
+An expert (who happens to be a co-author) was chosen rather than, say, three trained 
+students on the grounds that possible bias from the expert was less of a concern than 
+noise from nonexperts. This choice is reinforced by the goal of assessing the LLM as a 
+substitute for experts. The paper also offers many examples of transcripts which the auditor classified as having or not having 
+collusive content so the reader can assess the auditor's standards.}
 
 The human auditor's evaluation was guided by the typology in
 \textcite{harrington2022collusion}. What potentially distinguishes
@@ -81,21 +83,29 @@ continuation of that conduct or criticize past conduct and thereby
 implicitly recommend discontinuation of that conduct. Third, a firm
 describes how rival firms or the industry will behave in the
 future. This forecast could be an invitation to firms to act consistent with
-that forecast.
+that forecast.\footnote{We realize that content in which a firm refers only to 
+its own conduct can still facilitate collusion, such as advance price announcements. 
+However, it is often difficult to distinguish between those messages being intended 
+for competitors and for customers or the capital market. That is why we assumed the 
+more stringent condition that a firm refer to competitors or the industry. Such a 
+reference creates a greater risk of facilitating coordinated conduct and is less 
+likely to be for legitimate purposes.}
 
 If the human auditor found the transcript's excerpts contain collusive
 content then it was classified as a \textquotedblleft true
-positive\textquotedblright\ (and labelled T), and if the human auditor did
-not find the transcript contains collusive content then it was classified as
-a \textquotedblleft false positive\textquotedblright\ (and labelled F). If T
-then the human auditor summarized the collusive content. If F, the human
+discovery\textquotedblright\ and if the human auditor did
+not find collusive content then it was classified as
+a \textquotedblleft false discovery\textquotedblright\ . If it is a true discovery
+then the human auditor summarized the collusive content and if it is a false discovery then the human
 auditor summarized the content that might have led the LLM to give the
 transcript a high score. In some cases, there is no relevant content in
-which case it is labelled \textquotedblleft no content\textquotedblright .
-The LLM's output along with the human auditor's evaluation and summary are
-provided in the linked assessment file in the preceding footnote.\footnote{%
-Of course, the human auditor may be mistaken
-in that judgment - in the sense that the content did not result in firms
-coordinating their conduct to reduce competition - but the goal is not to
-identify actual episodes of collusion but to determine if an LLM can replace
-human experts.}
+which case it is labelled \textquotedblleft no content\textquotedblright .\footnote{%
+Consistent with the conventional use of  the term, the true (false) positive 
+rate is the likelihood that the LLM identifies a transcript as having collusive 
+content conditional on it having (not having) collusive content, according to 
+the human auditor. We refer to the true discovery rate as the likelihood that 
+the transcript has collusive content (according to the human auditor) conditional 
+on it being identified (or discovered) by the LLM as having collusive content. 
+The false discovery rate is the likelihood that the transcript does not have 
+collusive content (according to the human auditor) conditional on it being 
+identified (or discovered) by the LLM as having collusive content.}

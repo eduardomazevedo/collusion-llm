@@ -1,36 +1,79 @@
 % !TeX root = manuscript.tex
-    The initial evidence presented here supports 
+This study’s objectives are to advance our understanding of how public announcements facilitate collusion 
+and to develop a tool for enforcers. An LLM serves both these goals. Section~\ref{sec:content} described how it delivered 
+on the first one and, in this section, we briefly discuss how it can deliver on the second.
+
+The enforcement goal is to identify cases to prosecute and obtain a conviction. Given there are documented 
+cartels which used both private and public communications to coordinate, an LLM’s discovery of suspect 
+public communications could be the basis for an investigation (perhaps leading to legal discovery or a dawn raid) 
+which then uncovers the private communications. Alternatively, firms may only be using public communications 
+to coordinate. While the LLM is only asked to find content that facilitates collusion, it is possible the 
+content it discovers could meet the more stringent standard of evidence to prove an unlawful agreement.
+
+The latter claim does presume it is possible for firms to be found in violation of competition law 
+when their communications are entirely through public channels. In the United States, courts have 
+clearly stated that private communications are not necessary and that public communications could 
+be sufficient.
+
+\begin{quotation}
+\noindent
+Thus, the Eleventh Circuit recognizes that Plaintiffs need not allege the existence of collusive 
+communications in “smoke-filled rooms” in order to state a § 1 Sherman Act claim. Rather, such 
+collusive communications can be based upon circumstantial evidence and can occur in speeches at 
+industry conferences, announcements of future prices, statements on earnings calls, and in other 
+public ways. See In re Valassis Commc’ns, Inc., FTC File No. 051-0008, 2006 WL 1367833 (Apr. 19, 2006) 
+(“[I]t is clear that anticompetitive coordination can also be arranged through public signals and 
+public communications, including speeches, press releases, trade association meetings and the like”); 
+In re Coordinated Pretrial Proceedings in Petroleum Prods. Antitrust Litig., 906 F.2d 432, 447 
+(9th Cir.1990) (“the form of the exchange — whether through a trade association, through private 
+exchange ... or through public announcements of price changes' — should not be determinative of 
+its legality.”) (quoting R. Posner, Antitrust Law: An Economic Perspective 146 (1976)); Standard 
+Iron Works v. ArcelorMittal, 639 F.Supp.2d 877, 892-95 (N.D.Ill. 2009) (statements at industry 
+conferences supported an antitrust conspiracy claim); In re Travel Agency Comm’n Antitrust Litig., 
+898 F.Supp. 685, 690 (D.Minn.1995) (denying summary judgment to the defendants in the face of 
+allegations that they exchanged messages through public speeches, press releases, and meetings).\footnote{In re Delta/AirTran Baggage Fee Antitrust Litig., 733 F. Supp. 2d 1348, 1360 (N.D. Ga. 2010)}
+\end{quotation}
+
+That public communications could be sufficient evidence is hardly surprising. Otherwise, competitors 
+could have their cartel discussions while sitting on a panel at a public industry meeting - 
+perhaps aptly named “A Roundtable Discussion on Improving Industry Profitability” - and 
+thereby avoid liability. Or they could communicate through a series of press releases whereby 
+one company invites its competitors to raise prices by 10\% and they respond with press releases 
+accepting that invitation. The issue then is not whether public communications are sufficient 
+to establish liability but rather what is the standard for them to be sufficient.
+
+That being said, there is still to be a Section 1 conviction when communications are exclusively 
+public. The few cases that have been pursued were cut short before delivering a conviction because the
+parties agreed to a consent decree, commitment, or settlement. However, the elusive Section 1 
+conviction may be on the horizon.  A case involving airlines saw defendants denied summary 
+judgment and the case remains before the court.\footnote{In re Domestic Airline Travel Antitrust Litigation, 
+U.S. District Court for the District of Columbia, Memorandum Opinion, September 5, 2023. 
+In moving for summary judgment, one of the defendants’ claims is that “there is no evidence of 
+Delta/Defendants engaging in private conspiratorial communications” (p. 20)}
+
+Pursuing a case in which coordination was based on public communications is challenging but not 
+impossible. While a proper development of the legal strategy for this type of case is a topic 
+for another paper, hopefully we have convinced the reader that it is certainly reasonable for 
+a competition agency or plaintiffs to pursue such cases and, in fact, they have done so. Given 
+that, we now offer a screening tool to assist them in finding cases.
+
+The initial evidence presented here supports 
     a valuable role for an LLM in a screening process. An LLM is effective in 
     pulling out those rare public announcements with collusive content from a 
     massive set of company transcripts. It is able to effectively substitute 
     for human experts in performing an initial screen. However, given the 
-    high rate of false positives and the importance of a competition agency avoiding 
+    high rate of false discoveries and the importance of a competition agency avoiding 
     the allocation of resources to false leads, human oversight of the LLM's 
-    output is critical. Here is a candidate protocol:
+    output is critical. Here is a candidate protocol.
     \begin{description}
      \item[Step 1:] LLM reads and rates a corpus of transcripts.
      \item[Step 2:] For those transcripts with the highest scores, human experts read the LLM-generated excerpts and identify those with collusive content.
      \item[Step 3:] For a transcript surviving step 2, human experts read the entire transcript and determine if it is worthy of further examination.
      \item[Step 4:] For those deemed worthy of further examination, all transcripts are collected for the company along with competitors' transcripts and read by human experts.
     \end{description}
-    \noindent Based on the assessment of that body of transcripts, 
-    it can be determined if an official investigation should be 
-    initiated. The case study in the next section provides proof 
-    of concept as an LLM-based screen with a very modest use of 
-    human resources is able to identify a compelling case for 
-    prosecution.
+    \noindent Based on the assessment of that body of transcripts, it can be determined if an official investigation should be 
+    initiated. The case study in the next section provides proof of concept as an LLM-based screen with a very modest use of 
+    human resources was able to identify a compelling case for prosecution and, in our opinion, deliver evidence sufficient to prove a violation of
+    competition law.
 
-    Prior to pursuing cases based on public communications, it would 
-    be prudent for a competition agency to release guidelines describing 
-    the content that companies should avoid in their public communications. 
-    While courts have recognized that public communications can result in 
-    an unlawful agreement, exclusive reliance on public communications to 
-    obtain a conviction is relatively unexplored territory. Issuing 
-    guidelines lays the legal groundwork for public prosecution or private 
-    litigation as well as deterring collusive conduct. As described in
-     \textcite{harrington2022collusion}, a firm's public announcement 
-     risks facilitating collusion when it refers to the conduct of rival 
-     firms or the industry at large. Our categorization of the content of 
-     the LLM-identified transcripts provides the basis for guidelines 
-    describing the various types of content that firms should avoid 
-    in their public statements.
+    
