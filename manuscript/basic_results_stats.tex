@@ -24,8 +24,7 @@ LLM-validated transcripts.\footnote{One concern with this two-step approach is t
  LLM-validated exercise on all \data{summary_stats/dataset_overview/total_transcripts_int} transcripts rather than the 4,360 LLM-flagged transcripts. However, that would have
  required running more than 5,000,000 queries instead of less than 50,000 queries. To assess whether our two-step procedure is weeding out relevant transcripts, we ran an 
  additional 10 queries on a random sample of 500 transcripts whose initial LLM score was in [x,x+5) for x = 0,5, ..., 70 (for a total of another 75,000 queries). 
- % [[[TODO]]] Resolve the Online Appendix D reference.
- As reported in Online Appendix D, transcripts with a mean score of at least 75 are few when the initial score was in [70,75) (few compared to those whose 
+ As reported in Online Appendix~\ref{sec:si_false_omission_rate}, transcripts with a mean score of at least 75 are few when the initial score was in [70,75) (few compared to those whose
  initial score was in [75,85)), very few when in [65,70), and basically non-existent when in [0,65). Thus, our two-step procedure is losing some relevant transcripts 
  but they are a small fraction of the relevant transcripts and it requires far less computing resources.}
 
