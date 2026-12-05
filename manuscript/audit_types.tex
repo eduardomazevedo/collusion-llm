@@ -4,8 +4,8 @@ transcripts with the highest LLM-validated scores and found \data{audit/true_pos
 of them contained collusive content. We now want to scrutinize the LLM-generated 
 excerpts from those \data{audit/true_positive_count_int} transcripts in order 
 to understand how that content is facilitating coordinated conduct to reduce competition.
-Though the content is diverse and spans a wide set of markets, we find that more 
-than 90\% of the content falls into one of five categories:\footnote{Some excerpts 
+Though the content is diverse and spans a wide set of markets, we find that about
+\data{audit_content_categories/main_categories_pct_percentage0} of the true discoveries fall into one of five categories:\footnote{Some excerpts
 have content spanning more than one category, which will be apparent in some of 
 the quoted passages. When the entire transcript is read, there are likely to be 
 even more cases in which content encompassed multiple categories. For this reason, 
@@ -13,16 +13,16 @@ the number assigned to each category is not meant to be definitive but only to
 give a rough sense of its frequency.}
 
 \begin{enumerate}
-    \item A firm announces the industry has reduced supply or capacity and references competitors or the industry in a manner supportive of such conduct. (40 transcripts)
-    \item A firm announces the industry needs to reduce supply or capacity or to show discipline. (30 transcripts)
-    \item A firm announces the industry has shown or will show supply or capacity or price discipline. (12 transcripts)
-    \item A firm announces the industry needs to raise prices. (12 transcripts)
-    \item A firm announces it is being or will be less aggressive in pricing and references competitors' conduct in a manner encouraging similar conduct. (8 transcripts)
+    \item A firm announces the industry has reduced supply or capacity and references competitors or the industry in a manner supportive of such conduct. (\data{audit_content_categories/category_1/count_int} transcripts)
+    \item A firm announces the industry needs to reduce supply or capacity or to show discipline. (\data{audit_content_categories/category_2/count_int} transcripts)
+    \item A firm announces the industry has shown or will show supply or capacity or price discipline. (\data{audit_content_categories/category_3/count_int} transcripts)
+    \item A firm announces the industry needs to raise prices. (\data{audit_content_categories/category_4/count_int} transcripts)
+    \item A firm announces it is being or will be less aggressive in pricing and references competitors' conduct in a manner encouraging similar conduct. (\data{audit_content_categories/category_5/count_int} transcripts)
 \end{enumerate}
 
 \subsection{Category 1: The industry has reduced supply or capacity and references competitors or the industry in a manner supportive of such conduct}
 The most common collusive content is that the industry has reduced supply or capacity and refers to competitors or the industry to facilitate such conduct. 
-This type of content is present in 37\% of the \data{audit/true_positive_count_int} true discovery transcripts. In emphasizing supply or capacity cuts, a 
+This type of content is present in \data{audit_content_categories/category_1/percentage_percentage0} of the \data{audit/true_positive_count_int} true discovery transcripts. In emphasizing supply or capacity cuts, a
 firm may highlight how those reductions are in the industry's best interests. 
 For example:\footnote{For each quoted excerpt, we include in square brackets the company name, event type, and date, as reported in Compustat, 
 corresponding to the original transcript that was provided in the LLM query. While previously documented cases like airlines are in the set of 
@@ -50,7 +50,7 @@ In some cases, the firm went beyond noting a decline in supply or capacity to ex
 \mbox{[\data{quoted_excerpt_labels/audit_types/q389910}]}
 \end{quote}
 
-In nine of the 40 transcripts, reduced industry supply or capacity is mentioned along with references to competitors doing so and the firm supporting such conduct.
+In some of these transcripts, reduced industry supply or capacity is mentioned along with references to competitors doing so and the firm supporting such conduct.
 
 \begin{quote}
 ``We are limiting our investments with reductions in capital [and] production declines will soon be evident. We are witnessing peer companies follow our lead [and] think more companies should adopt this prudent practice.'' \\
@@ -88,7 +88,7 @@ We view this trend favorably and see this dynamic as critical to stabilizing and
 \end{quote}
 
 \subsection{Category 2: The industry needs to reduce supply or capacity or to show discipline}
-The second most common category is when a firm announces that the industry needs to reduce supply or capacity or to show discipline. These instances made up 28\% of the true discoveries. As documented in airlines and steel (see \textcite{aryal2022coordinated} and \textcite{harrington2022collusion}), ``discipline'' is a common code word for ``less competition''. Other loaded words include firms being ``responsible'' and ``rationalizing'' capacity.
+The second most common category is when a firm announces that the industry needs to reduce supply or capacity or to show discipline. These instances made up \data{audit_content_categories/category_2/percentage_percentage0} of the true discoveries. As documented in airlines and steel (see \textcite{aryal2022coordinated} and \textcite{harrington2022collusion}), ``discipline'' is a common code word for ``less competition''. Other loaded words include firms being ``responsible'' and ``rationalizing'' capacity.
 
 \begin{quote}
 ``We do consider the possibility of reducing our production in 2017 in order to have a better market environment and also a better environment for pricing. If we in the industry … do not have a discipline regarding our supply, ... we could be generating a situation in which the industry's ROIC could be lower. We are not sure that this will bring other companies to follow in terms of the supply strategies. But what is clear to us is that [we have] the responsibility of showing the facts to be followed in order to seek profitability for the whole industry.'' \\
@@ -149,7 +149,7 @@ Especially egregious is when a firm announces how its own supply or capacity cut
 \end{quote}
 
 \subsection{Category 3: The industry has shown or will show supply or capacity or price discipline}
-Rather than expressing a need for more supply or capacity discipline, a firm may note that it has occurred or will occur and expresses support for it. This or similar language appeared in 11\% of the true discovery transcripts. These transcripts note the firm's supply or capacity cuts in the context of an industry effort.
+Rather than expressing a need for more supply or capacity discipline, a firm may note that it has occurred or will occur and expresses support for it. This or similar language appeared in \data{audit_content_categories/category_3/percentage_percentage0} of the true discovery transcripts. These transcripts note the firm's supply or capacity cuts in the context of an industry effort.
 
 \begin{quote}
 ``Market conditions remain challenging, exacerbated by the overall oversupply in the industry. We started maintenance of our facilities and adjusted our production utilization rate to 50\% in light of weak market demand. There has been consensus among the manufacturers to promote a healthier development of the industry through exercising self-discipline.'' \\
@@ -181,7 +181,7 @@ Based on a recent change in market structure, a firm may forecast future discipl
 \end{quote}
 
 \subsection{Category 4: The industry needs to raise prices}
-Rather than communicating that the industry needs lower supply or capacity, a firm may announce that it needs higher prices. Such was present in 11\% of the true discovery transcripts.
+Rather than communicating that the industry needs lower supply or capacity, a firm may announce that it needs higher prices. Such was present in \data{audit_content_categories/category_4/percentage_percentage0} of the true discovery transcripts.
 
 \begin{quote}
 ``Tariff repair is sorely needed for return ratios to improve. We could do it, we could lead it, we could start it, but the fact is that if competition doesn't follow, then it will hurt us. All the players need it.'' \\

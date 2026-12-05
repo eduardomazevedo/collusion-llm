@@ -472,6 +472,16 @@ rule false_negative_rate_analysis:
     shell:
         f"{PYTHON_CMD} src/post_query/analysis/false_negative_rate_analysis.py"
 
+rule audit_content_categories:
+    """Validate the manual Appendix C labels and generate manuscript constants."""
+    input:
+        "assets/audit_content_categories.csv",
+        "assets/human_audit_final.xlsx"
+    output:
+        "data/yaml/audit_content_categories.yaml"
+    shell:
+        f"{PYTHON_CMD} src/post_query/analysis/audit_content_categories.py"
+
 rule summary_stats_dataset:
     """
     Generate publication-ready summary statistics table for dataset characteristics.
@@ -597,6 +607,7 @@ rule populate_constants:
         "data/yaml/high_collusion_sic.yaml",
         "data/yaml/benchmarking.yaml",
         "data/yaml/audit.yaml",
+        "data/yaml/audit_content_categories.yaml",
         "data/yaml/false_negative_rate.yaml",
         "data/yaml/quoted_excerpt_labels.yaml",
         "data/yaml/projected_full_sample_llm_validation.yaml",
