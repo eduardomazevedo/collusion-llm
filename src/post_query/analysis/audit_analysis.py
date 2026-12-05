@@ -400,6 +400,7 @@ print(f"  Unique true-positive companies: {unique_company_count}")
 # Daqo New Energy Corp.).
 target_companies = {
     "gol_linhas_aereas_inteligentes": "Gol Linhas Aereas Inteligentes",
+    "smiles": "Smiles S.A.",
     "micron_technology": "Micron Technology",
     "norske_skogindustrier": "Norske Skogindustrier",
     "coca_cola_bottlers_japan": "Coca-Cola Bottlers Japan",
@@ -452,6 +453,10 @@ audit_yaml = {
         "unique_count": unique_company_count,
         "gol_linhas_aereas_inteligentes_count": company_counts.get(
             "gol_linhas_aereas_inteligentes"
+        ),
+        "smiles_count": company_counts["smiles"],
+        "gol_group_count": (
+            company_counts["gol_linhas_aereas_inteligentes"] + company_counts["smiles"]
         ),
         "micron_technology_count": company_counts.get("micron_technology"),
         "norske_skogindustrier_count": company_counts.get("norske_skogindustrier"),
