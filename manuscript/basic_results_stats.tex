@@ -8,7 +8,7 @@ Only \data{summary_stats/tagging_performance/llm_tag_rate_pct_percentage1} meet 
 \input{../data/outputs/tables/summary_stats_results.tex}
 
 % Figure: Histogram of original LLM scores for the entire sample
-\begin{figure}[p]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.96\textwidth]{../data/outputs/figures/original_score_entire_sample_16x9.pdf}
     \caption{Distribution of original LLM scores for the entire sample}
@@ -39,7 +39,7 @@ LLM-validated transcripts.\footnote{One concern with this two-step approach is t
 This winner's curse can be seen transparently in the data. Figure~\ref{fig:mean_score_validated_samples} shows that the distribution of mean scores has the bulk of its values below 75. And Figure~\ref{fig:scatter_scores} shows that the mean scores are often below the original scores. Thus, most LLM-flagged observations are due to the LLM randomly producing a high score. At the same time, both figures show that transcripts with a high original score tend to have a high mean score after validation. This suggests that the LLM is capturing some signal. We will confirm this below, as we turn to the benchmark sample, human audit, and detailed reading of some transcripts.
 
 % Figure: Histogram of mean LLM scores (10 repetitions) for LLM flagged transcripts
-\begin{figure}[p]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{../data/outputs/figures/mean_score_validated_samples_16x9.pdf}
     \caption{Distribution of mean LLM scores across 11 queries for flagged transcripts}
@@ -56,7 +56,7 @@ This winner's curse can be seen transparently in the data. Figure~\ref{fig:mean_
 \end{figure}
 
 % Figure: Scatter plot comparing original LLM scores to mean scores from 10 repetitions
-\begin{figure}[p]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\textwidth,height=0.68\textheight,keepaspectratio]{../data/outputs/figures/scatter_scores_original_vs_mean_flagged_16x9.pdf}
     \caption{Original LLM score and mean score across 11 queries}
