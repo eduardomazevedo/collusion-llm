@@ -13,6 +13,13 @@ Only \data{summary_stats/tagging_performance/llm_tag_rate_pct_percentage1} meet 
     \includegraphics[width=0.96\textwidth]{../data/outputs/figures/original_score_entire_sample_16x9.pdf}
     \caption{Distribution of original LLM scores for the entire sample}
     \label{fig:original_score_entire_sample}
+    \begin{minipage}{\textwidth}
+        \vspace{1em}
+        \footnotesize
+        \textit{Notes:} Bars count transcripts by their score on the first LLM query.
+        The dashed line marks the sample mean. Most scores are well below the
+        flagging threshold of 75.
+    \end{minipage}
 \end{figure}
 
 We now turn to the validation step, where each flagged transcript is re-queried 10 times. Out of all the flagged transcripts, 
@@ -35,19 +42,36 @@ This winner's curse can be seen transparently in the data. Figure~\ref{fig:mean_
 \begin{figure}[p]
     \centering
     \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{../data/outputs/figures/mean_score_validated_samples_16x9.pdf}
-    \caption{Distribution of mean LLM scores (with 10 repetitions) for LLM flagged transcripts}
+    \caption{Distribution of mean LLM scores across 11 queries for flagged transcripts}
     \label{fig:mean_score_validated_samples}
+    \begin{minipage}{\textwidth}
+        \vspace{1em}
+        \footnotesize
+        \textit{Notes:} The histogram includes transcripts with an original score of at least 75.
+        Each transcript's mean combines its first score and ten repeat scores.
+        The stacked bars show three mutually exclusive groups. Flagged-only transcripts
+        had a mean below 75. The other two groups met the validation threshold of 75,
+        with transcripts the human auditor confirmed as collusive shown separately.
+    \end{minipage}
 \end{figure}
 
 % Figure: Scatter plot comparing original LLM scores to mean scores from 10 repetitions
 \begin{figure}[p]
     \centering
     \includegraphics[width=\textwidth,height=0.68\textheight,keepaspectratio]{../data/outputs/figures/scatter_scores_original_vs_mean_flagged_16x9.pdf}
-    \caption{Original LLM Score vs. Mean LLM Score after 10 repetitions}
+    \caption{Original LLM score and mean score across 11 queries}
     \label{fig:scatter_scores}
     \begin{minipage}{\textwidth}
-    \vspace{1em}
-    \footnotesize
-    \textit{Notes:} Points have horizontal jitter ($\pm$0.5) to improve visibility.
+        \vspace{1em}
+        \footnotesize
+        \textit{Notes:} Each point is a transcript that scored at least 75 on the
+        first query. The horizontal axis shows that original score and the vertical
+        axis shows the mean of the first score and ten repeat scores.
+        Flagged-only transcripts had a mean below 75. The other two groups met
+        the validation threshold of 75, with transcripts the human auditor
+        confirmed as collusive shown separately. Points below the dashed
+        45-degree line have a lower mean than their original score. The solid line
+        is a linear fit across all plotted transcripts. Original scores are
+        jittered horizontally by up to 0.5 points to reduce overlap.
     \end{minipage}
 \end{figure}

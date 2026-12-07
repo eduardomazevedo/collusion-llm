@@ -34,6 +34,15 @@ Figure~\ref{fig:human_audit_score_histogram} shows their distribution.
     \includegraphics[width=1\columnwidth]{../data/outputs/figures/human_audit_score_histogram_10bins_16x9.pdf}
     \caption{Distribution of LLM-validated scores in the human audit sample}
     \label{fig:human_audit_score_histogram}
+    \begin{minipage}{\textwidth}
+        \vspace{1em}
+        \footnotesize
+        \textit{Notes:} The histogram groups the \data{audit/sample_count_int}
+        highest-scoring transcripts retained for the human audit into ten bins.
+        Each score is the mean across the original LLM query and ten repeat
+        queries. The lowest score in the audit sample was
+        \data{audit/score_min_float2}, above the LLM validation threshold of 75.
+    \end{minipage}
 \end{figure}
 
 For each of these transcripts, the human auditor read the excerpts provided
