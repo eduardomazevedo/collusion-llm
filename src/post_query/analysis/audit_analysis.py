@@ -294,7 +294,8 @@ with open(performance_tex_path, "w") as f:
         "\\label{tab:audit_performance_bins}\n"
         "\\begin{tabular}{l c c c c c}\n"
         "\\hline\n"
-        "Sample & Scores & Number & True discovery & False discovery & True discovery rate \\\\\n"
+        "Sample & Scores & Number & \\shortstack{True\\\\discovery} & "
+        "\\shortstack{False\\\\discovery} & \\shortstack{True discovery\\\\rate} \\\\\n"
         "\\hline\n"
     )
     for row in performance_rows:
