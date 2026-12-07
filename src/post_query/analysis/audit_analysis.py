@@ -424,6 +424,8 @@ audit_yaml = {
     "true_positive_rate_pct": float(true_rate_pct),
     "score_min": float(score_min),
     "score_max": float(score_max),
+    "score_mean": score_mean,
+    "score_sd": score_sd,
     "sample_rate_pct": float(sample_rate_pct) if sample_rate_pct is not None else None,
     "top_bin": {
         "count": top_stats["count"],

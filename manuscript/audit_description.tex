@@ -18,21 +18,16 @@ them, we targeted the top 300 transcripts for review - which makes up one-half
 of the LLM-validated transcripts - subject to including all
 transcripts with the same score. This resulted in \data{audit/sample_count_int}
 transcripts which comprise all those with a score of at least
-\data{audit/score_min_float2}. The scores ranged from
-\data{audit/score_min_float2} to \data{audit/score_max_float2} and are
-summarized in Table~\ref{tab:audit_summary} and
-Figure~\ref{fig:human_audit_score_histogram}.\footnote{%
+\data{audit/score_min_float2}.\footnote{%
 Actually, there are 302 transcripts satisfying this criterion but one was
 removed as the content described \textit{past} collusion. It was an earnings call
 from Loblaw Companies which was a member of the Canadian bread cartel.
 Notably, the transcript received a score of 86.25 which was the highest
 score in the sample.}
-
-\begin{center}
-    \captionof{table}{Human audit summary statistics}
-    \label{tab:audit_summary}
-    \input{../data/outputs/tables/human_audit_summary_stats.tex}
-\end{center}
+The scores ranged from \data{audit/score_min_float2} to
+\data{audit/score_max_float2}, with a mean of \data{audit/score_mean_float2}
+and a standard deviation of \data{audit/score_sd_float2}.
+Figure~\ref{fig:human_audit_score_histogram} shows their distribution.
 
 \begin{figure}[htbp]
     \centering
