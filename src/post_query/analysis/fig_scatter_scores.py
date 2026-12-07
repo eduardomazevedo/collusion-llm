@@ -23,7 +23,15 @@ import pandas as pd
 sys.path.append(os.path.join(os.path.dirname(__file__), "../../.."))
 
 import config
-from modules.colors import GHIBLI_COLORS, apply_ghibli_theme, STYLE_CONFIG
+from modules.colors import (
+    GHIBLI_COLORS,
+    PAPER_ERRORBAR_STYLE,
+    PAPER_FONT_SIZES,
+    PAPER_REFERENCE_LINE_WIDTH,
+    PAPER_WIDE_FIGURE_SIZE,
+    STYLE_CONFIG,
+    apply_ghibli_theme,
+)
 from modules.utils import extract_score_from_unstructured_response
 
 #%%
@@ -182,7 +190,9 @@ print(
 #%%
 def create_scatter_scores():
     """Create the combined scatter in square and widescreen formats."""
-    for aspect_ratio, figsize in [("1x1", (8, 8)), ("16x9", (12, 6.75))]:
+    for aspect_ratio, figsize in [("1x1", (8, 8)), ("16x9", PAPER_WIDE_FIGURE_SIZE)]:
+        if aspect_ratio == "16x9":
+            plt.rcParams.update(PAPER_FONT_SIZES)
         fig, ax = plt.subplots(figsize=figsize)
 
         rng = np.random.default_rng(42)
@@ -192,7 +202,7 @@ def create_scatter_scores():
             plot_data["mean_score"],
             color=GHIBLI_COLORS[0],
             alpha=0.16,
-            s=18,
+            s=12,
             label=f"Transcripts (N={len(plot_data):,})",
         )
 
@@ -201,23 +211,20 @@ def create_scatter_scores():
             [0, 100],
             color=STYLE_CONFIG["line_color"],
             linestyle=":",
-            linewidth=1.5,
+            linewidth=PAPER_REFERENCE_LINE_WIDTH,
             alpha=STYLE_CONFIG["line_alpha"],
-            label="45-degree line",
         )
         ax.axhline(
             THRESHOLD,
             color=STYLE_CONFIG["line_color"],
             linestyle="--",
-            linewidth=2.5,
-            label="Validation / flagging threshold (75)",
+            linewidth=PAPER_REFERENCE_LINE_WIDTH,
         )
         ax.axvline(
             THRESHOLD,
             color=STYLE_CONFIG["line_color"],
             linestyle="--",
-            linewidth=2.5,
-            label="_nolegend_",
+            linewidth=PAPER_REFERENCE_LINE_WIDTH,
         )
         ax.errorbar(
             conditional_means["modal_original_score"],
@@ -225,19 +232,17 @@ def create_scatter_scores():
             yerr=conditional_means["ci_95"],
             fmt="none",
             ecolor=STYLE_CONFIG["error_color"],
-            elinewidth=1.8,
-            capsize=4,
-            capthick=1.8,
             zorder=6,
+            **PAPER_ERRORBAR_STYLE,
         )
         ax.scatter(
             conditional_means["modal_original_score"],
             conditional_means["mean_score"],
             color=GHIBLI_COLORS[1],
             alpha=1,
-            s=115,
+            s=36,
             zorder=5,
-            label="Conditional mean and 95% CI (5-point bins)",
+            label="Five-point bin means",
         )
 
         ax.set_xlabel("Original LLM Score")
@@ -253,7 +258,7 @@ def create_scatter_scores():
             output_path = OUT_DIR / (
                 f"scatter_scores_original_vs_mean_{aspect_ratio}.{file_format}"
             )
-            plt.savefig(output_path, dpi=300, bbox_inches="tight")
+            fig.savefig(output_path, dpi=300)
             print(f"Saved: {output_path}")
         plt.close(fig)
 
