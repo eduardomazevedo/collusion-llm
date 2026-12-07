@@ -12,7 +12,13 @@ import numpy as np
 import pandas as pd
 
 import config
-from modules.colors import GHIBLI_COLORS, STYLE_CONFIG, apply_ghibli_theme
+from modules.colors import (
+    GHIBLI_COLORS,
+    PAPER_FONT_SIZES,
+    PAPER_WIDE_FIGURE_SIZE,
+    STYLE_CONFIG,
+    apply_ghibli_theme,
+)
 
 #%%
 OUT_DIR = Path(os.path.join(config.DATA_DIR, "outputs", "figures"))
@@ -60,7 +66,9 @@ coefficients = np.polyfit(flagged["original_score"], flagged["mean_score_ten_rep
 fit_x = np.linspace(70, 100, 100)
 fit_y = np.polyval(coefficients, fit_x)
 
-for aspect_ratio, figsize in [("1x1", (8, 8)), ("16x9", (12, 6.75))]:
+for aspect_ratio, figsize in [("1x1", (8, 8)), ("16x9", PAPER_WIDE_FIGURE_SIZE)]:
+    if aspect_ratio == "16x9":
+        plt.rcParams.update(PAPER_FONT_SIZES)
     fig, ax = plt.subplots(figsize=figsize)
 
     for group, color in group_colors.items():
@@ -75,23 +83,24 @@ for aspect_ratio, figsize in [("1x1", (8, 8)), ("16x9", (12, 6.75))]:
             color=color,
             label=f"{group} (N={len(points):,})",
             alpha=0.3,
+            s=12 if aspect_ratio == "16x9" else None,
         )
 
     ax.plot(
         [0, 100], [0, 100],
-        color=STYLE_CONFIG["line_color"], linestyle="--", label="45-degree line",
+        color=STYLE_CONFIG["line_color"], linestyle="--",
     )
-    ax.plot(fit_x, fit_y, color=STYLE_CONFIG["line_color"], label="Linear fit")
+    ax.plot(fit_x, fit_y, color=STYLE_CONFIG["line_color"])
     ax.set_xlabel("Original LLM Score")
     ax.set_ylabel("Mean LLM Score (11 Queries)")
     ax.set_xlim(70, 100)
     ax.set_ylim(0, 100)
-    ax.legend(loc="lower right", title="Validation Status")
+    ax.legend(loc="lower right")
     fig.tight_layout()
 
     for extension in ["png", "pdf"]:
         output_path = OUT_DIR / f"{OUTPUT_STEM}_{aspect_ratio}.{extension}"
-        fig.savefig(output_path, dpi=300, bbox_inches="tight")
+        fig.savefig(output_path, dpi=300)
         print(f"Saved: {output_path}")
     plt.close(fig)
 

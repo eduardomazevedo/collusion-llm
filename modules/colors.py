@@ -48,6 +48,19 @@ STYLE_CONFIG = {
     "edge_width": 0.5  # Border width for bars/histograms (must be set explicitly in calls)
 }
 
+# Match the manuscript's text block when exporting paper figures.
+PAPER_TEXT_WIDTH_INCHES = 6.5
+PAPER_WIDE_FIGURE_SIZE = (PAPER_TEXT_WIDTH_INCHES, PAPER_TEXT_WIDTH_INCHES * 9 / 16)
+PAPER_FONT_SIZES = {
+    "font.size": 9,
+    "axes.labelsize": 10,
+    "xtick.labelsize": 8.5,
+    "ytick.labelsize": 8.5,
+    "legend.fontsize": 8.5,
+}
+PAPER_REFERENCE_LINE_WIDTH = 1
+PAPER_ERRORBAR_STYLE = {"elinewidth": 1, "capthick": 1, "capsize": 3}
+
 # --- 2. PLOTTING FUNCTION ---
 
 def apply_ghibli_theme():

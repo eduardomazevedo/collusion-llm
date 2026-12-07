@@ -23,11 +23,21 @@ import yaml
 import os
 import sys
 sys.path.append(os.path.join(os.path.dirname(__file__), '../../..'))
-from modules.colors import GHIBLI_COLORS, apply_ghibli_theme, STYLE_CONFIG, ghibli_palette
+from modules.colors import (
+    GHIBLI_COLORS,
+    PAPER_ERRORBAR_STYLE,
+    PAPER_FONT_SIZES,
+    PAPER_REFERENCE_LINE_WIDTH,
+    PAPER_TEXT_WIDTH_INCHES,
+    STYLE_CONFIG,
+    apply_ghibli_theme,
+    ghibli_palette,
+)
 
 #%%
 # Apply Ghibli theme
 apply_ghibli_theme()
+PAPER_CORRELATE_WIDTH = 0.85 * PAPER_TEXT_WIDTH_INCHES  # manuscript/correlates.tex
 
 #%%
 # Paths
@@ -43,10 +53,13 @@ def proportion_ci(count, nobs, alpha=0.05):
     low, high = proportion_confint(count, nobs, alpha=alpha, method='wilson')
     return low * 100, high * 100
 
-def save_figure(name, description, fig=None):
+def save_figure(name, description, fig=None, *, paper_width=None):
     fig = fig or plt.gcf()
-    for aspect, size in {"1x1": (6, 6), "16x9": (12, 6.75)}.items():
+    wide_size = (paper_width, paper_width * 9 / 16) if paper_width else (12, 6.75)
+    for aspect, size in {"1x1": (6, 6), "16x9": wide_size}.items():
         fig.set_size_inches(*size)
+        if paper_width:
+            fig.tight_layout()
         path = figure_dir / f"{name}_{aspect}"
         fig.savefig(f"{path}.png", dpi=300)
         fig.savefig(f"{path}.pdf")
@@ -189,17 +202,28 @@ def analyze_flag_by_market_value(df, flag_col, flag_name):
         yerr=[yerr_low, yerr_high],
         edgecolor=STYLE_CONFIG["edge_color"],
         linewidth=STYLE_CONFIG["edge_width"],
-        ecolor=STYLE_CONFIG["error_color"]
+        ecolor=STYLE_CONFIG["error_color"],
+        error_kw=PAPER_ERRORBAR_STYLE if flag_name == "llm" else None,
     )
     # Add horizontal line for sample average
     sample_avg = df_mv[flag_col].mean() * 100
-    ax.axhline(y=sample_avg, color=STYLE_CONFIG["line_color"], linestyle='--')
+    ax.axhline(
+        y=sample_avg,
+        color=STYLE_CONFIG["line_color"],
+        linestyle="--",
+        linewidth=PAPER_REFERENCE_LINE_WIDTH if flag_name == "llm" else None,
+    )
     ax.set_xlabel("Market Value Decile")
     ax.set_ylabel(ylabel)
     ax.set_ylim(0, None)
     # Set x-axis to show all ten deciles
     ax.set_xticks(range(1, 11))
-    save_figure(f"market_value_deciles_{flag_name}", f"{flag_name} tag rate by market value decile. Produced by correlates_others.py", fig)
+    save_figure(
+        f"market_value_deciles_{flag_name}",
+        f"{flag_name} tag rate by market value decile. Produced by correlates_others.py",
+        fig,
+        paper_width=PAPER_CORRELATE_WIDTH if flag_name == "llm" else None,
+    )
     
     return len(df_mv), float(df_mv[flag_col].mean() * 100)
 
@@ -244,19 +268,32 @@ def analyze_flag_by_year(df, flag_col, flag_name):
         yerr=[yerr_low, yerr_high],
         edgecolor=STYLE_CONFIG["edge_color"],
         linewidth=STYLE_CONFIG["edge_width"],
-        ecolor=STYLE_CONFIG["error_color"]
+        ecolor=STYLE_CONFIG["error_color"],
+        error_kw=PAPER_ERRORBAR_STYLE if flag_name == "llm" else None,
     )
     # Add horizontal line for sample average
     year_sample_avg = df_year[flag_col].mean() * 100
-    ax.axhline(y=year_sample_avg, color=STYLE_CONFIG["line_color"], linestyle='--')
+    ax.axhline(
+        y=year_sample_avg,
+        color=STYLE_CONFIG["line_color"],
+        linestyle="--",
+        linewidth=PAPER_REFERENCE_LINE_WIDTH if flag_name == "llm" else None,
+    )
     ax.set_xlabel("Year")
     ax.set_ylabel(ylabel)
     ax.set_ylim(0, None)
-    # Set x-axis to show only integer years and rotate to prevent overlap
-    ax.set_xticks(year_stats['transcript_year'])
-    plt.xticks(rotation=45)
+    years = year_stats["transcript_year"]
+    if flag_name == "llm":
+        ax.set_xticks(years.iloc[::2])
+    else:
+        ax.set_xticks(years, rotation=45, labels=years)
     plt.tight_layout()
-    save_figure(f"year_tag_rates_{flag_name}", f"{flag_name} tag rate by year. Produced by correlates_others.py", fig)
+    save_figure(
+        f"year_tag_rates_{flag_name}",
+        f"{flag_name} tag rate by year. Produced by correlates_others.py",
+        fig,
+        paper_width=PAPER_CORRELATE_WIDTH if flag_name == "llm" else None,
+    )
     
     return len(df_year), float(df_year[flag_col].mean() * 100)
 
@@ -470,11 +507,9 @@ for flag_config in flag_configs:
     
     print(f"\nAnalyzing {display_name} flag ({col})...")
     
-    # Market value decile analysis
-    analyze_flag_by_market_value(df, col, name)
-    
-    # Year analysis  
-    analyze_flag_by_year(df, col, name)
+    with plt.rc_context(PAPER_FONT_SIZES if name == "llm" else {}):
+        analyze_flag_by_market_value(df, col, name)
+        analyze_flag_by_year(df, col, name)
     
     print(f"Completed analysis for {display_name} flag")
 

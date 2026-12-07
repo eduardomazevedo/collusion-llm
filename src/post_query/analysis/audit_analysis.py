@@ -21,7 +21,12 @@ ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
 sys.path.append(ROOT_DIR)
 
 import config
-from modules.colors import apply_ghibli_theme, GHIBLI_COLORS, STYLE_CONFIG
+from modules.colors import (
+    PAPER_FONT_SIZES,
+    PAPER_WIDE_FIGURE_SIZE,
+    STYLE_CONFIG,
+    apply_ghibli_theme,
+)
 
 #%%
 # Apply Ghibli theme
@@ -127,8 +132,9 @@ def make_histogram_table(scores, bins):
 
 def save_figure(name, description, fig=None):
     fig = fig or plt.gcf()
-    for aspect, size in {"1x1": (6, 6), "16x9": (12, 6.75)}.items():
+    for aspect, size in {"1x1": (6, 6), "16x9": PAPER_WIDE_FIGURE_SIZE}.items():
         fig.set_size_inches(*size)
+        fig.tight_layout()
         base_path = os.path.join(FIGURE_DIR, f"{name}_{aspect}")
         fig.savefig(f"{base_path}.png", dpi=300)
         fig.savefig(f"{base_path}.pdf")
@@ -323,6 +329,7 @@ save_table(
     escape=False
 )
 
+plt.rcParams.update(PAPER_FONT_SIZES)
 fig, ax = plt.subplots()
 ax.hist(
     audit_tf[score_col],
@@ -332,7 +339,6 @@ ax.hist(
 )
 ax.set_xlabel("LLM-validated score")
 ax.set_ylabel("Count")
-plt.tight_layout()
 save_figure(
     "human_audit_score_histogram_10bins",
     "Histogram of LLM-validated scores for the human audit sample (10 bins). "

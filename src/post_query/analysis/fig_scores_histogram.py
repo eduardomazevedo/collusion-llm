@@ -16,12 +16,18 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
-from matplotlib.transforms import blended_transform_factory
 from pathlib import Path
 import os
 import sys
 sys.path.append(os.path.join(os.path.dirname(__file__), '../../..'))
-from modules.colors import GHIBLI_COLORS, apply_ghibli_theme, STYLE_CONFIG, ghibli_palette
+from modules.colors import (
+    GHIBLI_COLORS,
+    PAPER_FONT_SIZES,
+    PAPER_REFERENCE_LINE_WIDTH,
+    PAPER_WIDE_FIGURE_SIZE,
+    STYLE_CONFIG,
+    apply_ghibli_theme,
+)
 
 #%%
 # Setup paths
@@ -31,6 +37,7 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 #%%
 # Apply Ghibli theme
 apply_ghibli_theme()
+plt.rcParams.update(PAPER_FONT_SIZES)
 
 #%%
 # Load data
@@ -67,7 +74,7 @@ def create_entire_sample_histogram():
         if aspect_ratio == '1x1':
             figsize = (8, 8)
         else:
-            figsize = (12, 6.75)
+            figsize = PAPER_WIDE_FIGURE_SIZE
         
         fig, ax = plt.subplots(figsize=figsize)
         
@@ -84,19 +91,16 @@ def create_entire_sample_histogram():
             mean_score,
             color=STYLE_CONFIG["line_color"],
             linestyle="--",
-            linewidth=plt.rcParams.get("lines.linewidth", 1.5),
+            linewidth=PAPER_REFERENCE_LINE_WIDTH,
             alpha=STYLE_CONFIG["line_alpha"],
         )
-        trans = blended_transform_factory(ax.transData, ax.transAxes)
-        ax.text(
-            mean_score,
-            0.97,
+        ax.annotate(
             f"Mean = {mean_score:.1f}",
-            transform=trans,
-            ha="center",
-            va="top",
-            color=STYLE_CONFIG["text_color"],
-            fontsize=10,
+            xy=(mean_score, 1),
+            xycoords=ax.get_xaxis_transform(),
+            xytext=(4, 3),
+            textcoords="offset points",
+            va="bottom",
         )
         
         plt.tight_layout()
@@ -105,7 +109,7 @@ def create_entire_sample_histogram():
         for fmt in ['png', 'pdf']:
             filename = f"original_score_entire_sample_{aspect_ratio}.{fmt}"
             filepath = OUT_DIR / filename
-            plt.savefig(filepath, dpi=300, bbox_inches='tight')
+            plt.savefig(filepath, dpi=300)
             print(f"Saved: {filepath}")
         
         plt.close()
@@ -151,7 +155,7 @@ def create_validated_samples_mean_histogram():
         if aspect_ratio == '1x1':
             figsize = (8, 8)
         else:
-            figsize = (12, 6.75)
+            figsize = PAPER_WIDE_FIGURE_SIZE
         
         fig, ax = plt.subplots(figsize=figsize)
         
@@ -189,7 +193,7 @@ def create_validated_samples_mean_histogram():
         for fmt in ['png', 'pdf']:
             filename = f"mean_score_validated_samples_{aspect_ratio}.{fmt}"
             filepath = OUT_DIR / filename
-            plt.savefig(filepath, dpi=300, bbox_inches='tight')
+            plt.savefig(filepath, dpi=300)
             print(f"Saved: {filepath}")
         
         plt.close()

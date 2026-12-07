@@ -16,14 +16,23 @@ import config
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib.transforms import blended_transform_factory
 from statsmodels.stats.proportion import proportion_confint
 from pathlib import Path
+from textwrap import fill
 import yaml
 import sys
 import os
 sys.path.append(os.path.join(os.path.dirname(__file__), '../../..'))
-from modules.colors import GHIBLI_COLORS, apply_ghibli_theme, STYLE_CONFIG, ghibli_palette
+from modules.colors import (
+    GHIBLI_COLORS,
+    PAPER_ERRORBAR_STYLE,
+    PAPER_FONT_SIZES,
+    PAPER_REFERENCE_LINE_WIDTH,
+    PAPER_TEXT_WIDTH_INCHES,
+    STYLE_CONFIG,
+    apply_ghibli_theme,
+    ghibli_palette,
+)
 
 #%%
 # Apply Ghibli theme
@@ -259,6 +268,7 @@ def get_high_collusion_sic_codes(detailed_df):
     return pd.DataFrame(rows)
 
 
+@plt.rc_context(PAPER_FONT_SIZES)
 def create_single_group_figure(group_df, output_name, color, overall_avg):
     """Create a single horizontal-bar figure with CI and full-dataset average legend line."""
     if len(group_df) == 0:
@@ -267,10 +277,12 @@ def create_single_group_figure(group_df, output_name, color, overall_avg):
 
     # For barh without y-axis inversion, descending sort displays top-to-bottom from low to high.
     plot_df = group_df.sort_values("tag_pct", ascending=False).reset_index(drop=True)
+    labels = [fill(name, width=38) for name in plot_df["group_name"]]
 
-    # Slightly taller figure for more labels.
-    fig_height = max(5.5, 0.45 * len(plot_df) + 1.5)
-    fig, ax = plt.subplots(figsize=(10, fig_height))
+    # Match the inclusion width in manuscript/correlates.tex.
+    row_height = 0.34 if any("\n" in label for label in labels) else 0.27
+    fig_height = row_height * len(labels) + 0.65
+    fig, ax = plt.subplots(figsize=(0.85 * PAPER_TEXT_WIDTH_INCHES, fig_height))
 
     values = plot_df['tag_pct'].values
     ci_low = plot_df['ci_low'].values
@@ -287,39 +299,36 @@ def create_single_group_figure(group_df, output_name, color, overall_avg):
         edgecolor=STYLE_CONFIG["edge_color"],
         linewidth=STYLE_CONFIG["edge_width"],
         ecolor=STYLE_CONFIG["error_color"],
+        error_kw=PAPER_ERRORBAR_STYLE,
     )
 
     max_val = np.nanmax(np.concatenate([values, ci_high])) if len(values) > 0 else 1.0
     x_max = max(1.0, max_val * 1.15)
     ax.set_xlim(0, x_max)
-    ax.set_yticks(y_positions)
-    ax.set_yticklabels(plot_df['group_name'])
+    ax.set_yticks(y_positions, labels=labels)
     ax.set_xlabel("LLM Flagged as Collusive (%)")
     ax.grid(axis='x')
 
-    # Draw full-dataset average line and annotate near the top-right of the line.
+    # Label the average above the axes so the annotation clears the bars.
     ax.axvline(
         x=overall_avg,
         color=STYLE_CONFIG["line_color"],
         linestyle='--',
+        linewidth=PAPER_REFERENCE_LINE_WIDTH,
     )
-    trans = blended_transform_factory(ax.transData, ax.transAxes)
-    text_x = min(x_max * 0.98, overall_avg + x_max * 0.015)
-    ax.text(
-        text_x,
-        0.96,
+    ax.annotate(
         f"Full dataset average: {overall_avg:.2f}%",
-        transform=trans,
-        ha='left',
-        va='top',
-        color=STYLE_CONFIG["text_color"],
-        fontsize=10,
+        xy=(overall_avg, 1),
+        xycoords=ax.get_xaxis_transform(),
+        xytext=(2, 3),
+        textcoords="offset points",
+        va="bottom",
     )
 
     plt.tight_layout()
     path_base = figure_dir / output_name
-    fig.savefig(f"{path_base}.png", dpi=300, bbox_inches='tight')
-    fig.savefig(f"{path_base}.pdf", bbox_inches='tight')
+    fig.savefig(f"{path_base}.png", dpi=300)
+    fig.savefig(f"{path_base}.pdf")
     plt.close(fig)
 
 def analyze_segments(combined_df, unaggregated_sic_df, overall_llm_rate=None):
