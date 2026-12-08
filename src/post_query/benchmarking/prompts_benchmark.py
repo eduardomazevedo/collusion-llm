@@ -87,14 +87,14 @@ def parse_llm_response(resp: str) -> Tuple[Optional[float], Optional[bool], Opti
     return (float(score) if score is not None else None, flag, reasoning, excerpts)
 
 
-def flag_to_num(value) -> float:
-    """Normalize flag-like values to 0/1 numeric for averaging/comparison."""
+def flag_to_num(value, *, allow_vote_share: bool = False) -> float:
+    """Normalize individual votes, optionally accepting an already averaged vote share."""
     if pd.isna(value):
         return np.nan
     if isinstance(value, bool):
         return float(int(value))
     if isinstance(value, (int, float)):
-        if value in [0, 1]:
+        if value in (0, 1) or (allow_vote_share and 0 <= value <= 1):
             return float(value)
         return np.nan
     if isinstance(value, str):
@@ -243,8 +243,8 @@ def compute_metrics_for_prompt(prompt: str, df_scores: pd.DataFrame) -> Dict[str
         df.loc[has_score, "llm_pred"] = df.loc[has_score, "llm_score"] >= config.LLM_SCORE_THRESHOLD
     has_flag = df["llm_flag"].notna()
     if has_flag.any():
-        flag_num = df.loc[has_flag, "llm_flag"].apply(flag_to_num)
-        flag_pred = (flag_num >= 0.5).astype("boolean")
+        flag_num = df.loc[has_flag, "llm_flag"].apply(flag_to_num, allow_vote_share=True)
+        flag_pred = flag_num.astype("Float64") >= 0.5
         df.loc[has_flag & df["llm_pred"].isna(), "llm_pred"] = flag_pred
 
     joe = df[df["joe_score"].notna() & df["llm_pred"].notna()]
@@ -311,7 +311,7 @@ def compute_pooled_metrics_for_row(
         subset = subset[subset["llm_score"].notna()].copy()
         subset["llm_pred"] = (subset["llm_score"] >= config.LLM_SCORE_THRESHOLD).astype(int)
     elif pred_mode == "flag":
-        subset["flag_num"] = subset["llm_flag"].apply(flag_to_num)
+        subset["flag_num"] = subset["llm_flag"].apply(flag_to_num, allow_vote_share=True)
         subset = subset[subset["flag_num"].notna()].copy()
         subset["llm_pred"] = (subset["flag_num"] >= 0.5).astype(int)
     else:
