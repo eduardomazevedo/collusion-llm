@@ -40,12 +40,12 @@ Review of *Collusive Content in Corporate Communications*, December 7, 2026. The
 
 ## Proofreading
 
-- [ ] Clarify the pronoun in “a firm … calls on competitors to join them.” [Abstract](../manuscript/abstract.tex)
-- [ ] Recast “The first is the … transcripts” and “The second are transcripts” using “The first source” and “The second source.” [Methods](../manuscript/methods.tex)
-- [ ] Clarify the antecedent in “filters out … of all transcripts which is consistent.” [Introduction](../manuscript/introduction.tex)
-- [ ] Fix agreement in “the top 300 transcripts … which makes up one-half.” Address this together with the audit ranking correction. [Audit description](../manuscript/audit_description.tex)
-- [ ] Simplify “there is a randomness in the LLM's output.” [Correlates](../manuscript/correlates.tex)
-- [ ] Fix agreement in “this study and that of … is just the start.” [Concluding remarks](../manuscript/concluding_remarks.tex)
+- [x] Clarify the pronoun in “a firm … calls on competitors to join them.” [Abstract](../manuscript/abstract.tex)
+- [x] Recast “The first is the … transcripts” and “The second are transcripts” using “The first source” and “The second source.” [Methods](../manuscript/methods.tex)
+- [x] Clarify the antecedent in “filters out … of all transcripts which is consistent.” [Introduction](../manuscript/introduction.tex)
+- [x] Fix agreement in “the top 300 transcripts … which makes up one-half.” Address this together with the audit ranking correction. [Audit description](../manuscript/audit_description.tex)
+- [x] Simplify “there is a randomness in the LLM's output.” [Correlates](../manuscript/correlates.tex)
+- [x] Fix agreement in “this study and that of … is just the start.” [Concluding remarks](../manuscript/concluding_remarks.tex)
 - [ ] Check “a phenomena” against the original GOL transcript before editing the quotation. [Case study](../manuscript/case.tex)
 
 ## Verification
