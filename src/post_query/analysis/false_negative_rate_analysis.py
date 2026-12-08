@@ -14,7 +14,6 @@ import sys
 import numpy as np
 import pandas as pd
 import yaml
-from scipy.stats import norm
 from statsmodels.stats.proportion import proportion_confint
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
@@ -118,7 +117,6 @@ population_sizes = population_strata.value_counts()
 alpha = 1 - CONFIDENCE_LEVEL
 population_total = len(nonvalidated)
 rows = []
-aggregate_variance = 0.0
 
 print("\nCalculating stratum estimates:")
 for stratum in STRATA:
@@ -136,15 +134,6 @@ for stratum in STRATA:
     )
 
     population_weight = population_size / population_total
-    finite_population_correction = 1 - audit_sample_size / population_size
-    stratum_variance = (
-        finite_population_correction
-        * false_negative_rate
-        * (1 - false_negative_rate)
-        / (audit_sample_size - 1)
-    )
-    aggregate_variance += population_weight**2 * stratum_variance
-
     rows.append(
         {
             "stratum": stratum,
@@ -167,13 +156,15 @@ for stratum in STRATA:
 
 #%%
 estimates_df = pd.DataFrame(rows)
-aggregate_rate = float(
-    (estimates_df["population_weight"] * estimates_df["false_negative_rate"]).sum()
-)
-aggregate_standard_error = np.sqrt(aggregate_variance)
-critical_value = norm.ppf(1 - alpha / 2)
-aggregate_ci_lower = max(0.0, aggregate_rate - critical_value * aggregate_standard_error)
-aggregate_ci_upper = min(1.0, aggregate_rate + critical_value * aggregate_standard_error)
+weights = estimates_df["population_weight"]
+rates = estimates_df["false_negative_rate"]
+aggregate_rate = float((weights * rates).sum())
+
+# Wilson MOVER for a weighted sum of independent proportions (Zou et al., 2009).
+lower_distances = weights * (rates - estimates_df["false_negative_rate_ci_lower"])
+upper_distances = weights * (estimates_df["false_negative_rate_ci_upper"] - rates)
+aggregate_ci_lower = max(0.0, aggregate_rate - np.linalg.norm(lower_distances))
+aggregate_ci_upper = min(1.0, aggregate_rate + np.linalg.norm(upper_distances))
 
 aggregate_row = pd.DataFrame(
     [
@@ -206,12 +197,15 @@ yaml_data = {"strata": {}}
 for _, row in estimates_df.iloc[:-1].iterrows():
     yaml_data["strata"][stratum_yaml_keys[row["stratum"]]] = {
         "audit_sample_size_int": int(row["audit_sample_size"]),
+        "population_share_pct": float(row["population_weight"] * 100),
         "false_negative_rate_pct": float(row["false_negative_rate"] * 100),
         "implied_false_negatives_int": int(round(row["implied_false_negatives"])),
     }
 yaml_data["aggregate"] = {
     "audit_sample_size_int": int(estimates_df.iloc[-1]["audit_sample_size"]),
     "false_negative_rate_pct": aggregate_rate * 100,
+    "ci_lower_pct": float(aggregate_ci_lower * 100),
+    "ci_upper_pct": float(aggregate_ci_upper * 100),
     "implied_false_negatives_int": int(round(population_total * aggregate_rate)),
     "population_size_int": population_total,
 }
@@ -265,7 +259,7 @@ latex_table = "\n".join(
         "    \\begin{minipage}{\\textwidth}",
         "        \\vspace{1em}",
         "        \\footnotesize",
-        "        \\textit{Notes:} The population consists of transcripts that were not LLM-validated. ``Flagged, not validated'' denotes transcripts with an original score of at least 75 whose average score after validation was below 75. The false omission rate is the share of nonvalidated transcripts judged by the auditor to contain collusive content. Stratum confidence intervals are Wilson intervals. The aggregate estimate weights strata by their population shares; its confidence interval uses the stratified-sampling variance estimator with finite-population corrections. Estimated counts equal the point estimate multiplied by the number of transcripts in the stratum.",
+        "        \\textit{Notes:} The population consists of transcripts that were not LLM-validated. ``Flagged, not validated'' denotes transcripts with an original score of at least 75 whose average score after validation was below 75. The false omission rate is the share of nonvalidated transcripts judged by the auditor to contain collusive content. Stratum confidence intervals are Wilson intervals. The aggregate estimate weights strata by their population shares. Its approximate confidence interval combines the stratum Wilson limits using the MOVER method of Zou et al. (2009). Estimated counts equal the point estimate multiplied by the number of transcripts in the stratum.",
         "    \\end{minipage}",
         "\\end{table}",
         "",
@@ -279,9 +273,9 @@ with open(NOTE_PATH, "w", encoding="utf-8") as note_file:
         "False omission rate estimates from the stratified expert audit, produced "
         "by src/post_query/analysis/false_negative_rate_analysis.py. Rates are "
         "reported as proportions. Stratum confidence intervals are 95% Wilson "
-        "intervals. The aggregate point estimate uses population stratum weights; "
-        "its 95% confidence interval uses the standard stratified-sampling variance "
-        "estimator with finite-population corrections and normal critical values. "
+        "intervals. The aggregate point estimate uses population stratum weights. "
+        "Its approximate 95% Wilson MOVER interval combines the stratum limits "
+        "using the method of Zou et al. (2009). "
         "Implied counts equal the relevant population size multiplied by the rate "
         "estimate or confidence bound. An expert rating of T is treated as a false "
         "negative because the transcript contains collusive content despite not "

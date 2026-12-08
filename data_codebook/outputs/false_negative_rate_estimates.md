@@ -27,7 +27,7 @@ Number of audited transcripts rated `T`, meaning that the expert found collusive
 Estimated probability that a non-validated transcript contains collusive content. Stratum rows use the sample proportion; the aggregate row uses the population-weighted stratified estimator. Proportion from 0 to 1.
 
 ### false_negative_rate_ci_lower
-Lower endpoint of the 95% confidence interval. Stratum rows use Wilson intervals. The aggregate row uses the standard stratified-sampling variance estimator with finite-population corrections and normal critical values.
+Lower endpoint of the 95% confidence interval. Stratum rows use Wilson intervals. The aggregate row uses an approximate Wilson MOVER interval combining the stratum limits with population weights, following [Zou et al. (2009)](https://doi.org/10.1016/j.csda.2008.09.033).
 
 ### false_negative_rate_ci_upper
 Upper endpoint of the 95% confidence interval, calculated using the same method as `false_negative_rate_ci_lower`.

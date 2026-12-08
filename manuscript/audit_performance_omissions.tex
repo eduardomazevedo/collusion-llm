@@ -24,8 +24,12 @@ though lower than the \data{audit/true_positive_rate_pct_percentage1} true disco
 the auditor found collusive content in \data{false_negative_rate/strata/score_70_74/false_negative_rate_pct_percentage1}
 of audited transcripts with initial scores of 70--74 and
 \data{false_negative_rate/strata/score_65_69/false_negative_rate_pct_percentage1} of those with scores of 65--69.
-The rate was lower in the strata with initial scores below 65.
+The rate was lower in the strata with initial scores below 65. Overall,
+our point estimate of the false omission rate is \data{false_negative_rate/aggregate/false_negative_rate_pct_percentage2},
+with a wide confidence interval due to the small sample.
 
-While the LLM does miss some transcripts with collusive content, the false omission rate is reasonable and tends to be smaller with a lower LLM score. 
-If one is particularly intent on not omitting transcripts with collusive content, it
-argues for an initial score threshold of 70 rather than 75 but clearly the threshold should be at least 65.
+While the LLM does miss some transcripts with collusive content, the false omission rate has a reasonable point estimate.
+The estimated rate tends to be smaller with a lower initial LLM score. 
+If one is particularly intent on not omitting transcripts with collusive content,
+they could use a lower threshold of 70 rather than 75. The point estimates suggest
+that a threshold below 65 might be too costly, due to our low point estimates of the false omission rate for lower original score.

@@ -51,3 +51,15 @@ def test_omission_population_uses_analysis_scores_and_validation(tmp_path):
     table = pd.read_csv(tmp_path / "data/outputs/tables/false_negative_rate_estimates.csv")
     assert table["population_size"].tolist() == [2, 2, 2, 2, 3, 11]
     assert table.iloc[-1]["false_negative_rate"] == pytest.approx(5 / 11)
+    # With two audits per stratum, the Wilson margin at either boundary
+    # is z² / (2 + z²). Only all-positive strata contribute below the
+    # estimate (weights 2/11 and 3/11), and all-zero strata contribute above.
+    z_squared = 1.959963984540054 ** 2
+    margin = z_squared / (2 + z_squared)
+    aggregate = table.iloc[-1]
+    assert aggregate["false_negative_rate_ci_lower"] == pytest.approx(
+        (5 - margin * (2**2 + 3**2)**0.5) / 11
+    )
+    assert aggregate["false_negative_rate_ci_upper"] == pytest.approx(
+        (5 + margin * (3 * 2**2)**0.5) / 11
+    )
