@@ -460,6 +460,7 @@ rule audit_analysis:
     """
     input:
         dataset="data/datasets/main_analysis_dataset.feather",
+        repeat_scores="data/datasets/top_transcripts_data.csv",
         audit_file="assets/human_audit_final.xlsx"
     output:
         yaml="data/yaml/audit.yaml"

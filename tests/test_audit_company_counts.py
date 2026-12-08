@@ -36,6 +36,10 @@ def test_gol_group_includes_smiles_without_merging_company_ids(tmp_path):
     pd.concat([audit, remaining], ignore_index=True).to_excel(
         assets / "human_audit_final.xlsx", index=False
     )
+    pd.DataFrame({
+        "transcriptid": range(1, 303),
+        "mean_score_ten_repeats": [75.5] * 300 + [85.5, 40.0],
+    }).to_csv(datasets / "top_transcripts_data.csv", index=False)
     gol = "Gol Linhas Aéreas Inteligentes S.A."
     pd.DataFrame(
         {
@@ -58,6 +62,10 @@ def test_gol_group_includes_smiles_without_merging_company_ids(tmp_path):
     )
 
     stats = yaml.safe_load((tmp_path / "data/yaml/audit.yaml").read_text())
+    assert stats["histogram_score_min"] == 75.5
+    assert stats["score_min"] == 76
+    histogram = pd.read_csv(tmp_path / "data/outputs/tables/human_audit_score_bins_10.csv")
+    assert histogram["count"].tolist() == [300] + [0] * 8 + [1]
     companies = stats["true_positive_companies"]
     assert companies["unique_count"] == 3
     assert companies["gol_linhas_aereas_inteligentes_count"] == 2
